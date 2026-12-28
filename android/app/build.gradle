@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId "app.talitha.medicaleducation"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode (System.getenv("NUMERO_BUILD") ?: "29").toInteger()
+        versionCode = Integer.parseInt(System.getenv("NUMERO_BUILD") ?: "29")
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
