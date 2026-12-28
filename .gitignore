@@ -6,3 +6,4 @@ uscita
 *.keystore
 *.p8
 *.mobileprovision
+ios/App/CapApp-SPM/symlinks
