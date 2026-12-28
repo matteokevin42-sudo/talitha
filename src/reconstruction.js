@@ -1,3 +1,4 @@
+import {proteggi} from './grafica.js'
 import {planeLabels} from './sliceGuide.js'
 import {pinch,blankPair} from './gesture.js'
 import * as T from 'three'
@@ -132,6 +133,7 @@ export const frontX=(x,width)=>width/2-x
 function sceneForStudy({grid,mask,meta,size,zscale,software,el,voxelCount,choose}){
  const box=el(grid,'div','','scan scan3d'),canvas=el(box,'canvas'),title=el(box,'small','3D · Ruota per orientarti')
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true}),renderer=gl?new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true}):software(canvas,true)
+ proteggi(renderer,canvas,()=>render())
  let scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,5000),controls=new OrbitControls(cam,canvas)
  let extent=[size[0],size[2]*zscale,size[1]],span=Math.max(...extent),offset=voxelCount,parts=[]
  const map=(x,y,z)=>[frontX(x,size[0]),(z-size[2]/2)*zscale,y-size[1]/2]

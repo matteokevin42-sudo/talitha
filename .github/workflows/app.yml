@@ -64,7 +64,7 @@ jobs:
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath uscita CODE_SIGNING_ALLOWED=NO build | tail -40
       - name: Avvio in iPhone e iPad simulati
         run: bash prove/ios.sh
-      - run: python3 -m pip install --break-system-packages -q pillow && python3 prove/mostra.py 330
+      - run: python3 -m pip install --break-system-packages -q pillow && python3 prove/mostra.py 480
         if: always()
       - uses: actions/upload-artifact@v4
         if: always()

@@ -89,6 +89,7 @@ function sali(){
 }
 import {complications} from './complications.js'
 import {compareMR} from './paired.js'
+import {proteggi} from './grafica.js'
 import {star,portal,saved as salvatiCasa} from './portal.js'
 import {tessera,fila,griglia,testata,barra,stileVetrina,ricorda,slug,TINTE} from './vetrina.js'
 import {pagine,cop,COPERTA} from './pagine.js'
@@ -553,6 +554,7 @@ labels();render()
 function fly(to,d,dir=v(0,0,1)){anim={t:performance.now(),from:cam.position.clone(),old:controls.target.clone(),to,end:to.clone().addScaledVector(dir,d)};render()}
 function fit(items=members(sel)){let box=new T.Box3();for(let a of items)if(objs[a.id])box.expandByObject(objs[a.id]);if(box.isEmpty())return;let s=box.getSize(v()),mid=box.getCenter(v());plane.constant=mid.z;fly(mid,Math.max(ears[sel]?.length?.014:.05,Math.max(s.y,s.x/cam.aspect*(!mobile()&&innerWidth<1100?1.32:1),s.z)*(mobile()?3.6:2.65)),ears[sel]?v(/destr/.test(sel)?-1:1,0,.24).normalize():v(0,0,1))}
 let giro=0;const ASSE_Y=new T.Vector3(0,1,0),calma=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+proteggi(r,c,()=>dirty=true)
 function tick(t){requestAnimationFrame(tick);if($("#work")||document.body.dataset.area&&!turn)return
 if(anim){let u=Math.max(0,Math.min(1,(t-anim.t)/850));u=u*u*(3-2*u);cam.position.lerpVectors(anim.from,anim.end,u);controls.target.lerpVectors(anim.old,anim.to,u);controls.update();dirty=true;if(u>=1)anim=null}
 if(vetrina?.eroeVisibile()&&!anim&&!calma&&!document.querySelector('dialog[open]')&&t-(giro||0)>30){const dt=Math.min(60,t-(giro||t)),o=cam.position.clone().sub(controls.target);o.applyAxisAngle(ASSE_Y,dt*.00016);cam.position.copy(controls.target).add(o);cam.lookAt(controls.target);giro=t;dirty=true}

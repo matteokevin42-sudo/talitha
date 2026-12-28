@@ -1,3 +1,4 @@
+import {proteggi} from './grafica.js'
 import {complicationScene,complications,findings,links,prompts} from './complications.js'
 import {metabolism,explanation} from './metabolism.js'
 import {adiposity} from './adiposity.js'
@@ -254,6 +255,7 @@ export function showLab(key,software,focus,initial=0,pair='',photos,saved,bodyFo
  if(gut){lower=el(view,'div','','tag');lower.style.top='50%'}
  const canvas=el(view,'canvas'),tag=el(view,'div','','tag'),bar=el(view,'div','','barL')
  const gl=canvas.getContext('webgl2'),r=gl?new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true}):software(canvas,true)
+ proteggi(r,canvas,()=>dirty=true)
  let scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.05,100),ctrl=new OrbitControls(cam,canvas)
  ctrl.enablePan=false;ctrl.minDistance=3;ctrl.maxDistance=32
  let light=new T.DirectionalLight(0xffeddf,2.1);light.position.set(-3,4,5);let controluce=new T.DirectionalLight(0xa9d4ff,1.1);controluce.position.set(5,2,-3);scene.add(controluce,light,new T.HemisphereLight(0xfffaff,0xabbfdd,1.85))
