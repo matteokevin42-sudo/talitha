@@ -20,13 +20,15 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci && npm run app
+      - name: Percorso automatico, solo per le prove
+        run: |
+          cp prove/autopilota.js dist/ && python3 -c "p='dist/index.html';s=open(p,encoding='utf8').read();open(p,'w',encoding='utf8').write('<script src=autopilota.js></script>'+s)"
+          npx cap sync
       - name: Compila
         working-directory: android
         run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug bundleRelease
       - name: Peso
         run: ls -l android/app/build/outputs/apk/debug/*.apk android/app/build/outputs/bundle/release/*.aab
-      - uses: actions/upload-artifact@v4
-        with: { name: talitha-android-prova, path: android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 3 }
       - name: Accelerazione del simulatore
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -40,6 +42,8 @@ jobs:
           profile: pixel_7
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash prove/android.sh
+      - run: python3 -m pip install --break-system-packages -q pillow && python3 prove/mostra.py 300
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: prove-android, path: prove/uscita, retention-days: 7 }
@@ -51,10 +55,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm ci && npm run app
+      - name: Percorso automatico, solo per le prove
+        run: |
+          cp prove/autopilota.js dist/ && python3 -c "p='dist/index.html';s=open(p,encoding='utf8').read();open(p,'w',encoding='utf8').write('<script src=autopilota.js></script>'+s)"
+          npx cap sync
       - name: Compila per il simulatore
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath uscita CODE_SIGNING_ALLOWED=NO build | tail -40
       - name: Avvio in iPhone e iPad simulati
         run: bash prove/ios.sh
+      - run: python3 -m pip install --break-system-packages -q pillow && python3 prove/mostra.py 330
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: prove-ios, path: prove/uscita, retention-days: 7 }
