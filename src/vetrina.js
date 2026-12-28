@@ -1,5 +1,6 @@
 // Copertine, file scorrevoli, barra delle sezioni e pagina iniziale. Le immagini sono ricavate dai modelli dell'app.
 import {PIENE} from './copertine.js'
+const file=n=>window.PACCO?.[n]||'copertine/'+n+'.webp'
 export const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 export const TINTE={Respiratorio:['#3d7fa8','#0c1d2b'],Cardiovascolare:['#a83c50','#260b14'],Digerente:['#a9713a','#27170b'],Nervoso:['#6d57ad','#171129'],Endocrino:['#9a7f33','#241c0a'],Riproduttivo:['#a44b7f','#280d1e'],Muscoloscheletrico:['#7f7466','#1b1814'],Tegumentario:['#a86148','#29130c'],Urinario:['#328b87','#0a2123'],Ematologico:['#96303c','#23090d'],Linfatico:['#4c8d5b','#0e2114'],Sistemico:['#5b6c93','#121828'],atlante:['#2f7280','#0a1a24'],studio:['#40639a','#0d1728'],pratica:['#2c8b7c','#0a211e'],micro:['#8b4f95','#1f0f24'],immagini:['#4a5c70','#0c1218']}
 const RECENTI='talitha.recenti'
@@ -11,7 +12,7 @@ export function tessera(v){
  const b=document.createElement('button'),[c1,c2]=TINTE[v.tinta]||TINTE.atlante;b.type='button';b.className='tessera'
  b.innerHTML='<span class="cop'+(v.piena?' piena':'')+'">'+(v.img?'<img loading="lazy" decoding="async" alt="">':icona(v.icona||'box'))+(v.badge?'<em></em>':'')+'</span><b></b>'+(v.s?'<small></small>':'')
  const c=b.querySelector('.cop');c.style.setProperty('--c1',c1);c.style.setProperty('--c2',c2)
- if(v.img&&!v.piena&&!PIENE.has(v.img))c.classList.add('intera');if(v.img){const i=b.querySelector('img');i.onerror=()=>{i.outerHTML=icona(v.icona||'box');window.lucide?.createIcons()};i.src=v.piena?v.img:'copertine/'+v.img+'.webp'}
+ if(v.img&&!v.piena&&!PIENE.has(v.img))c.classList.add('intera');if(v.img){const i=b.querySelector('img');i.onerror=()=>{i.outerHTML=icona(v.icona||'box');window.lucide?.createIcons()};i.src=v.piena?v.img:file(v.img)}
  b.querySelector('b').textContent=v.t;if(v.s)b.querySelector('small').textContent=v.s;if(v.badge)b.querySelector('em').textContent=v.badge
  b.onclick=v.fn;return b
 }
@@ -28,7 +29,7 @@ export function fila(parent,titolo,voci,{forma='quadra',tutto,etichetta='Vedi tu
 export function griglia(parent,voci,forma='quadra'){const g=document.createElement('div');g.className='muro '+forma;for(const v of voci)g.append(tessera(v));parent.append(g);return g}
 export function testata(parent,{img,tinta,piena}){
  const d=document.createElement('div'),[c1,c2]=TINTE[tinta]||TINTE.atlante;d.className='testata';d.style.setProperty('--c1',c1);d.style.setProperty('--c2',c2)
- const i=new Image;i.alt='';i.onerror=()=>d.remove();i.src=piena?img:'copertine/'+img+'.webp';d.append(i)
+ const i=new Image;i.alt='';i.onerror=()=>d.remove();i.src=piena?img:file(img);d.append(i)
  const n=parent.querySelector('#areaNav');n?n.after(d):parent.prepend(d);parent.classList.add('conTestata')
 }
 export function barra(voci){
