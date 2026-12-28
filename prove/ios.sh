@@ -7,7 +7,8 @@ for t in 'iPhone' 'iPad'; do
  xcrun simctl boot $D; xcrun simctl bootstatus $D -b > /dev/null
  xcrun simctl install $D "$P"; xcrun simctl launch $D $A; T=$(date +%s)
  f(){ while [ $(( $(date +%s) - T )) -lt $1 ]; do sleep 1; done; xcrun simctl io $D screenshot "prove/uscita/$t-$2.png" 2>/dev/null; }
- f 28 1-avvio; f 42 2-home; f 78 3-atlante; f 92 4-esercizi; f 138 5-quiz; f 172 6-tc; f 186 7-info; f 198 8-esito
+ f 84 1-avvio; f 126 2-home; f 234 3-atlante; f 276 4-esercizi; f 414 5-quiz; f 516 6-tc; f 558 7-info; f 594 8-esito
+ xcrun simctl spawn $D log show --last 12m --style compact --predicate 'process CONTAINS "WebKit" OR process == "App"' 2>/dev/null | grep -iE 'terminat|crash|jetsam|memory limit' | tail -15 || true
  xcrun simctl spawn $D launchctl list | grep $A || { echo "L'app si è chiusa su $t"; exit 1; }
  xcrun simctl shutdown $D
 done

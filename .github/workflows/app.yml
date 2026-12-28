@@ -50,7 +50,7 @@ jobs:
         with: { name: prove-android, path: prove/uscita, retention-days: 7 }
   ios:
     runs-on: macos-26-intel
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
