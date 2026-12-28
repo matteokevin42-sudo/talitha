@@ -22,7 +22,7 @@ jobs:
       - run: npm ci && npm run app
       - name: Percorso automatico, solo per le prove
         run: |
-          cp prove/autopilota.js dist/ && python3 -c "p='dist/index.html';s=open(p,encoding='utf8').read();open(p,'w',encoding='utf8').write('<script src=autopilota.js></script>'+s)"
+          cp prove/autopilota.js dist/ && python3 -c "p='dist/index.html';s=open(p,encoding='utf8').read();open(p,'w',encoding='utf8').write(s.replace('<meta charset=utf-8>','<meta charset=utf-8><script src=autopilota.js></script>',1))"
           npx cap sync
       - name: Compila
         working-directory: android
@@ -57,7 +57,7 @@ jobs:
       - run: npm ci && npm run app
       - name: Percorso automatico, solo per le prove
         run: |
-          cp prove/autopilota.js dist/ && python3 -c "p='dist/index.html';s=open(p,encoding='utf8').read();open(p,'w',encoding='utf8').write('<script src=autopilota.js></script>'+s)"
+          cp prove/autopilota.js dist/ && python3 -c "p='dist/index.html';s=open(p,encoding='utf8').read();open(p,'w',encoding='utf8').write(s.replace('<meta charset=utf-8>','<meta charset=utf-8><script src=autopilota.js></script>',1))"
           npx cap sync
       - name: Compila per il simulatore
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath uscita CODE_SIGNING_ALLOWED=NO build | tail -40
