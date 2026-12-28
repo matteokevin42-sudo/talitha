@@ -4,7 +4,7 @@ Interactive 3D anatomy atlas and medical education app, in Italian. Male and fem
 
 This repository contains the **complete source code** and the **modified 3D models**, publicly available under [CC BY-SA 4.0](LICENSE), without further restrictions. Third-party parts keep their own licences: see [ATTRIBUTION.md](ATTRIBUTION.md).
 
-> **Educational use only.** TALITHA is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Texts were written with AI assistance and have **not** been reviewed by a health professional. Do not use it for clinical decisions.
+> **Educational use only.** TALITHA is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Always check texts against the linked sources. Do not use it for clinical decisions.
 
 ## Build
 
@@ -32,4 +32,4 @@ Android and iOS: `npm run app`, then open `android/` in Android Studio or `ios/A
 
 ## Italiano
 
-Atlante anatomico 3D e app di formazione medico-sanitaria. Codice sorgente completo e modelli 3D modificati, con licenza CC BY-SA 4.0. Solo uso formativo: TALITHA non è un dispositivo medico e i testi, scritti con l’aiuto dell’intelligenza artificiale, non sono stati revisionati da un professionista sanitario. Per compilare: `npm install`, poi `npm run build`.
+Atlante anatomico 3D e app di formazione medico-sanitaria. Codice sorgente completo e modelli 3D modificati, con licenza CC BY-SA 4.0. Solo uso formativo: TALITHA non è un dispositivo medico e i testi vanno verificati sulle fonti. Per compilare: `npm install`, poi `npm run build`.

@@ -21,7 +21,7 @@ function microHub(){
  const grid=hubGrid()
  hubCard(grid,'microscope','Preparati','Esplora la raccolta di immagini e le annotazioni.',()=>specimens(),'Osserva')
  hubCard(grid,'scan','Riconoscimento','Metti alla prova la lettura dei preparati.',()=>specimens(0,'quiz'),'Esercitati')
- for(let key of ['epi','connective','muscle','skin','bone','neuron'])hubCard(grid,'box',catalog[key][0],'Esplora le strutture in tre dimensioni.',()=>lesson(key),'Modello 3D')
+ griglia(S,['epi','connective','muscle','skin','bone','neuron'].map(k=>P.lab(k)));icons()
 }
 function physiologyHub(){
  if(!pronta('physiology'))return inArrivo('physiology')
@@ -34,18 +34,19 @@ function physiologyHub(){
  ]){put('<h3>'+titolo+'</h3>');const g=hubGrid();for(const [ic,t,c,f] of voci)hubCard(g,ic,t,c,f,'Animazione')}
 }
 function generalHub(){
- setSection('general');panel('Patologia generale');hubIntro('MECCANISMI DI MALATTIA','Come le cellule rispondono al danno, come nasce l’infiammazione e come si riparano i tessuti.')
- const g=hubGrid(),t=catalog.general[3],d=['Organuli e membrana integri: il riferimento.','Rigonfiamento, vacuoli e bolle di membrana.','Rottura della membrana e richiamo infiammatorio.','Frammentazione ordinata e fagocitosi.','Vasodilatazione, edema e migrazione dei neutrofili.','Tessuto di granulazione, collagene e nuovi vasi.','Alterazione cellulare, invasione e angiogenesi.']
+ setSection('general');panel('Patologia generale');S.append(etichettaIA());hubIntro('MECCANISMI DI MALATTIA','Come le cellule rispondono al danno, come nasce l’infiammazione e come si riparano i tessuti.')
+ const g=hubGrid(),t=catalog.general[3];g.coperte=Object.fromEntries(t.map((x,i)=>[x,['l-general-'+i,'Tegumentario']]));const d=['Organuli e membrana integri: il riferimento.','Rigonfiamento, vacuoli e bolle di membrana.','Rottura della membrana e richiamo infiammatorio.','Frammentazione ordinata e fagocitosi.','Vasodilatazione, edema e migrazione dei neutrofili.','Tessuto di granulazione, collagene e nuovi vasi.','Alterazione cellulare, invasione e angiogenesi.']
  t.forEach((x,i)=>hubCard(g,['box','droplets','flame','scissors','thermometer','bandage','network'][i],x,d[i],()=>lesson('general',i),'Modello 3D'))
  put('<h3>Collegamenti</h3>');for(const [x,k,n] of [['Trombosi ed embolia','vte',1],['Aterosclerosi','plaque',1],['Infiammazione cronica intestinale','crohn',1],['Lesione da pressione','pressure',0]])add(x+' · 3D',()=>lesson(k,n))
 }
 function areaNav(){
  const key=document.body.dataset.area
  if(!key)return
+ S.classList.remove('conTestata')
+ const h=S.querySelector('h2').textContent
+ if(RADICI.has(h))return
  let nav=document.createElement('nav');nav.id='areaNav'
- nav.append(html('←  Home',()=>$('#appHeader strong').click(),''))
- const s=sezioni[key]
- if(s)nav.append(S.querySelector('h2').textContent===s.titolo?html(ambienti[s.ambiente].titolo,()=>ambiente(s.ambiente),''):html('Torna a '+s.titolo,apri[key],''))
+ nav.append(html('←  Indietro',()=>window.history.back(),''))
  S.prepend(nav)
 }
 const apri={imaging:()=>imagingHub(),nursing:()=>proceduresHub(),drugs:()=>pharmacy(),micro:()=>microHub(),physiology:()=>physiologyHub(),pathologies:()=>pathologiesHub(),theory:()=>theoryHub(),exercises:()=>exercisesHub(),general:()=>generalHub()}
@@ -71,20 +72,32 @@ function livello(){
  const finestre=document.querySelectorAll('dialog[open]').length
  if(document.body.classList.contains('landing'))return finestre
  const a=document.body.dataset.area,s=sezioni[a]
- if(!a)return 1+Number(!S.hidden)+finestre
- return (s?S.querySelector('h2')?.textContent===s.titolo?2:3:1)+finestre
+ if(!a)return (S.hidden||atlanteDaCasa?1:ritorno?daCasa===ritorno?2:3:2)+finestre
+ {const h=S.querySelector('h2')?.textContent;if(h&&(h===daCasa||RADICI.has(h)))return 1+finestre}
+ return (s?S.querySelector('h2')?.textContent===s.titolo?1:2:1)+finestre
 }
 function sali(){
  const d=[...document.querySelectorAll('dialog[open]')].pop()
  if(d)return d.close()
  const a=document.body.dataset.area,s=sezioni[a]
+ if(!a&&!S.hidden&&atlanteDaCasa){atlanteDaCasa=false;return vetrina.casa()}
+ if(!a&&!S.hidden&&ritorno){const t=ritorno;setSection('pathologies');return recordPage(autori.get(t))}
  if(!a&&!S.hidden)return close()
+ if(a&&(h=>h===daCasa||RADICI.has(h))(S.querySelector('h2').textContent)){daCasa='';return vetrina.casa()}
  if(!s)return $('#appHeader strong').click()
- S.querySelector('h2').textContent===s.titolo?ambiente(s.ambiente):apri[a]()
+ S.querySelector('h2').textContent===s.titolo?vetrina.casa():apri[a]()
 }
 import {complications} from './complications.js'
 import {compareMR} from './paired.js'
-import {star,portal} from './portal.js'
+import {star,portal,saved as salvatiCasa} from './portal.js'
+import {tessera,fila,griglia,testata,barra,stileVetrina,ricorda,slug,TINTE} from './vetrina.js'
+import {pagine,cop,COPERTA} from './pagine.js'
+stileVetrina()
+const RADICI=new Set(['Patologie','Esercizi','Cerca'])
+let vetrina=null,P=null,daCasa='',atlanteDaCasa=false,ritorno=''
+// Apre qualcosa dalla pagina iniziale: "indietro" riporta alla pagina iniziale.
+function dalla(f){return ()=>{const era=vetrina?.esci();const r=f();atlanteDaCasa=!!era&&!document.body.dataset.area;daCasa=era&&document.body.dataset.area&&!S.hidden?S.querySelector('h2')?.textContent||'':daCasa;return r}}
+function etichettaIA(){const e=document.createElement('small');e.className='etichettaIA';e.textContent='Testo creato con l’IA. Verifica sulla fonte.';return e}
 import {pressure} from './pressure.js'
 function auscultate(){pressure({panel,S,html,back:exercisesHub});star(S,()=>({kind:'exercise',key:'bp',title:'Pressione arteriosa'}))}
 import {ears,earPanel} from './hearing.js'
@@ -114,7 +127,7 @@ async function bodyForLab(){
  if(!skin.length||!gut.length)throw Error('Asset non disponibili')
  return {skin,gut,sex}
 }
-function lesson(key,stage=0,paired='',saved){if(!catalog[key])return toast(ETICHETTA);quiz='';showLab(key,software,id=>id==='embolus'?startFlow(8):focusOn(id),stage,paired,specimens,saved,bodyForLab)}
+function lesson(key,stage=0,paired='',saved){if(!catalog[key])return toast(ETICHETTA);quiz='';ricorda({t:catalog[key][0],tipo:'lab',k:key,n:stage});showLab(key,software,id=>{vetrina?.esci();return id==='embolus'?startFlow(8):focusOn(id)},stage,paired,specimens,saved,bodyForLab)}
 function clinical(deck=cases.slice(),i=0,points=0){
  panel('Casi clinici')
  if(i===deck.length){put('<h3>'+points+' su '+i+' risposte corrette</h3>');add('Ripeti',()=>clinical());add('Progressi',progress);return}
@@ -144,6 +157,7 @@ function laboratory(){
 
 let activeSection='atlas'
 function setSection(id){
+ vetrina?.esci();if(id!=='atlas'){ritorno='';atlanteDaCasa=false}
  if(id==='atlas')delete document.body.dataset.area
  else document.body.dataset.area=id
  activeSection=id
@@ -151,6 +165,8 @@ function setSection(id){
 }
 function hubIntro(kicker,copy){put('<small class="section-kicker">'+kicker+'</small><p class="hub-intro">'+copy+'</p>')}
 function hubCard(grid,ico,title,copy,action,status='Apri',disabled=false){
+ const im=COPERTA[title]||grid.coperte?.[title]
+ if(im&&cop(im[0])&&!disabled&&document.body.dataset.area){grid.className='muro larga';const t=tessera({t:title,s:copy,img:im[0],tinta:im[1],fn:action});grid.append(t);return t}
  let b=document.createElement(disabled?'article':'button');b.className='hub-card'+(disabled?' disabled':'')
  b.innerHTML=icon(ico)+'<b></b><small></small><span class=status></span>'
  b.querySelector('b').textContent=title;b.querySelector('small').textContent=copy;b.querySelector('.status').textContent=status
@@ -159,13 +175,15 @@ function hubCard(grid,ico,title,copy,action,status='Apri',disabled=false){
 function hubGrid(){let g=document.createElement('div');g.className='hub-grid';S.append(g);return g}
 function recordPage(entry){
  let [title,system,organ,definition,point,source,url]=entry,model=Object.keys(complications).find(k=>complications[k][0]===title)
- panel(title)
- star(S,()=>({kind:'card',key:title,title}))
- put('<small>'+system+' · Scheda clinica</small><p>'+definition+'</p><h3>Da ricordare</h3><p>'+point+'</p><a target="_blank" rel="noopener" href="'+url+'">'+source+'</a><p><small>Fonte per l’approfondimento, dicembre 2026</small></p>')
+ if(!document.body.dataset.area)setSection('pathologies')
+ panel(title);ricorda({t:title,tipo:'pat',k:title});if(cop('p-'+slug(title)))testata(S,{img:'p-'+slug(title),tinta:system})
+ star(S.querySelector('.spread .row')||S,()=>({kind:'card',key:title,title}))
+ if(scene3d[title])add('Guarda in 3D',()=>{patologia3d(title);ritorno=title},'wide accent')
+ S.append(etichettaIA())
+ put('<p class=attacco>'+definition+'</p><h3>Da ricordare</h3><p>'+point+'</p><a target="_blank" rel="noopener" href="'+url+'">'+source+'</a><p><small>Fonte per l’approfondimento, dicembre 2026</small></p>')
  const testo=clinica[title]
  if(testo){testo.forEach((t,i)=>{const d=document.createElement('details');d.className='course';d.open=i<1;const h=document.createElement('summary');h.textContent=VOCI[i];const c=document.createElement('p');c.style.padding='0 14px 12px';c.style.margin='0';c.textContent=t;d.append(h,c);S.append(d)});put('<p><small>'+NOTA+' Non sostituisce protocolli e linee guida locali.</small></p>')}
  let id=({Appendice:'Vermiform appendix',Esofago:'Oesophagus',Prostata:'Prostate',Tiroide:'Thyroid gland',Surreni:'Suprarenal gland.r',Paratiroidi:'Superior parathyroid gland.r',Epididimo:'Epididymis.r',Testicolo:'Testis.r',Mammella:'Mammelle',Ipofisi:'Adenohypophysis','Canale anale':'Rectum'})[organ]||organ,det=eccezioni3d[title]||modello3d[organ]
- if(scene3d[title])add('Vedi l’alterazione nel corpo · 3D',()=>patologia3d(title),'wide accent')
  if(title.startsWith('Diabete mellito'))add('Insulina e glucosio · 3D',()=>lesson('diabetes',title.endsWith('1')?1:3),'wide accent')
  if(model){
   add('Studia in 3D · '+title,()=>lesson(model,1),'wide accent')
@@ -178,19 +196,22 @@ function recordPage(entry){
   add('Anatomia di riferimento · occhio',()=>lesson('eye'))
   put('<small>Sezione dell’occhio per il ripasso anatomico.</small>')
  }else if(members(id).length){
-  add('Anatomia di riferimento · '+(id==='Kidney.r'?'Reni':name(id)),async()=>{if(id==='Kidney.r'){stopFlow();draft=['Kidney.r','Kidney.l'];await applyCompare()}else{await focusOn(id);solo=true;refresh()}recordPage(entry)},'wide accent')
+  add('Anatomia di riferimento · '+(id==='Kidney.r'?'Reni':name(id)),async()=>{if(id==='Kidney.r'){stopFlow();draft=['Kidney.r','Kidney.l'];await applyCompare()}else{await focusOn(id);solo=true;refresh()}recordPage(entry)},'wide')
   put('<small>Struttura normale, per confronto.</small>')
  }else if(!det)put('<p>Nessun modello specifico disponibile nella vista corrente.</p>')
  if(title==='Lesioni da pressione')add('Caso sul tallone',()=>lesson('pressure'))
  if(det&&!model)add('Dettaglio 3D · '+catalog[det[0]][0]+' · '+catalog[det[0]][3][det[1]],()=>lesson(...det),members(id).length?'wide':'wide accent')
- add('Appunti',()=>note(title));add('Tutte le patologie',pathologiesHub)
+ add('Appunti',()=>note(title))
+ fila(S,system,P.simili(title),{forma:'poster',tutto:pathologiesHub,etichetta:'Tutte'});icons()
 }
+const SPECIALI=[['Retinopatia diabetica','Occhio','retinaD',1],['Malattia renale diabetica','Urinario','kidneyD',1],['Polineuropatia diabetica distale','Nervoso','nerveD',1],['Diabete · tipo 1','Endocrino','diabetes',1],['Diabete · tipo 2','Endocrino','diabetes',3],['Carie dentale','Digerente','incisor',2],['Trombosi venosa profonda','Cardiovascolare','vte',1],['Embolia polmonare','Cardiovascolare','vte',3],['Otite esterna','Orecchio','otitis',1],['Otite media con effusione','Orecchio','otitis',2],['Cataratta','Occhio','eye',2],['Glaucoma · esempio di deflusso ridotto','Occhio','eye',3],['Malattia di Crohn','Digerente','crohn',1],['Rettocolite ulcerosa','Digerente','rcu',1],['Megacolon tossico','Digerente','mega',2],['BPCO','Respiratorio','copd',2],['Aterosclerosi','Cardiovascolare','plaque',2],['Obesità','Endocrino','fat',1]]
+const visibile3d=t=>!scene3d[t]?.sesso||scene3d[t].sesso===sex
 function archiveList(filter=''){
  let q=document.createElement('input'),sys=document.createElement('select'),list=document.createElement('div')
  q.type='search';q.placeholder='Cerca patologia o organo';q.ariaLabel=q.placeholder;sys.ariaLabel='Apparato'
  for(let t of ['Tutti gli apparati',...new Set([...archivio.map(a=>a[1]),'Orecchio'])]){let o=document.createElement('option');o.textContent=t;sys.append(o)}
  S.append(q,sys,list)
- let special=[['Retinopatia diabetica','Occhio','retinaD',1],['Malattia renale diabetica','Urinario','kidneyD',1],['Polineuropatia diabetica distale','Nervoso','nerveD',1],['Diabete · tipo 1','Endocrino','diabetes',1],['Diabete · tipo 2','Endocrino','diabetes',3],['Carie dentale','Digerente','incisor',2],['Trombosi venosa profonda','Cardiovascolare','vte',1],['Embolia polmonare','Cardiovascolare','vte',3],['Otite esterna','Orecchio','otitis',1],['Otite media con effusione','Orecchio','otitis',2],['Cataratta','Occhio','eye',2],['Glaucoma · esempio di deflusso ridotto','Occhio','eye',3],['Malattia di Crohn','Digerente','crohn',1],['Rettocolite ulcerosa','Digerente','rcu',1],['Megacolon tossico','Digerente','mega',2],['BPCO','Respiratorio','copd',2],['Aterosclerosi','Cardiovascolare','plaque',2],['Obesità','Endocrino','fat',1]]
+ let special=SPECIALI
  function draw(){
   list.replaceChildren()
   let match=(t,s)=>clean(t).includes(clean(q.value))&&(!sys.selectedIndex||sys.value===s)
@@ -203,9 +224,21 @@ function archiveList(filter=''){
 }
 function pathologiesHub(){
  setSection('pathologies');tip.hidden=true;quiz='';panel('Patologie')
- add('Le mie schede e archivio originale',()=>library())
- add('Ripasso per apparato',reviewDiseases)
- archiveList()
+ const box=document.createElement('div');box.className='cercaBox';box.innerHTML=icon('search')+'<input type=search placeholder="Cerca patologia o organo" aria-label="Cerca patologia o organo">';S.append(box)
+ const chips=document.createElement('div'),corpo=document.createElement('div'),q=box.querySelector('input'),gruppi=P.gruppi();chips.className='chip-row';S.append(chips,corpo)
+ let scelto=''
+ const vedi=e=>visibile3d(e[0])
+ for(const t of ['Tutte',...gruppi.map(g=>g[0])]){const b=html(t,()=>{scelto=t==='Tutte'?'':t;for(const x of chips.children)x.classList.toggle('on',x===b);disegna()},t==='Tutte'?'on':'');chips.append(b)}
+ function disegna(){
+  corpo.replaceChildren();const cerca=clean(q.value)
+  if(!cerca&&!scelto){for(const [s,l] of gruppi)fila(corpo,s,l.filter(vedi).slice(0,14).map(e=>P.pat(e,0,0,1)),{forma:'poster',tutto:l.length>3?()=>{chips.children[1+gruppi.findIndex(g=>g[0]===s)].click();S.scrollTop=0}:null,etichetta:'Tutte · '+l.length});
+   const h=document.createElement('div');corpo.append(h);h.append(html('Ripasso per apparato',reviewDiseases,'wide'),html('Le mie schede',()=>library(),'wide'))}
+  else{const l=archivio.filter(e=>(!scelto||e[1]===scelto)&&clean([e[0],e[1],name(e[2]),e[7]||''].join(' ')).includes(cerca)).sort((a,b)=>a[0].localeCompare(b[0],'it')).map(e=>P.pat(e,0,0,!!scelto))
+   const sp=SPECIALI.filter(([t,s])=>(!scelto||s===scelto)&&clean(t+' '+s).includes(cerca)).map(([t,s,k,i])=>({...P.lab(k,i,t),s:'Dettaglio 3D',tinta:s}))
+   if(l.length||sp.length)griglia(corpo,[...l,...sp],'poster');else corpo.textContent='Nessuna patologia trovata. Prova con un organo o un sintomo.'}
+  icons()
+ }
+ q.oninput=disegna;disegna()
 }
 function exercisesHub(){
  setSection('exercises');tip.hidden=true;quiz='';panel('Esercizi')
@@ -216,8 +249,9 @@ function exercisesHub(){
   box.open=open;head.textContent=title;box.className='exerciseGroup'
   box.append(head);S.append(box);return box
  }
- add('Esercizi sul corpo in 3D',()=>Q3.menu(),'wide accent')
- let g=group('Assistenza e strumenti',true)
+ fila(S,'Esercizi sul corpo in 3D',P.quiz(),{tutto:()=>Q3.menu(),etichetta:'Risultati'})
+ fila(S,'Assistenza',P.assist(),{forma:'larga',tutto:proceduresHub})
+ let g=group('Assistenza e strumenti')
  function option(t,f){let b=html(t,f);b.ariaLabel=t;g.append(b)}
  option('Procedure assistenziali · '+Object.keys(procedure).length+' scenari',proceduresHub)
  option('Gesti di medicazione · trascina in 3D',()=>lesson('wound',3))
@@ -248,7 +282,7 @@ function exercisesHub(){
 }
 function proceduresHub(){setSection('nursing')
  panel('Procedure')
- put('<small>Guidata · Pratica · Esame</small>')
+ S.append(etichettaIA());griglia(S,P.assist(),'larga')
  add('Accessi venosi in sezione',()=>lesson('access'),'wide accent')
  add('Pressione · suoni di Korotkoff',auscultate)
  for(let [k,p] of Object.entries(procedure))add(p.title+(['vteCare','otic','drops','cvp','picc','cvc','wound'].includes(k)?' · 3D':' · Caso')+(localStorage['case-'+k]?' · '+localStorage['case-'+k]:''),()=>lesson(k))
@@ -256,18 +290,18 @@ function proceduresHub(){setSection('nursing')
 }
 function imagingHub(){
  setSection('imaging');tip.hidden=true;quiz='';panel('Radiologia')
- hubIntro('DIAGNOSTICA PER IMMAGINI','Studia piani, sezioni e corrispondenza anatomica. I dataset clinici sono distinti dalle ricostruzioni grafiche.')
+ hubIntro('DIAGNOSTICA PER IMMAGINI','Scorri i piani, riconosci gli organi e confrontali con il modello 3D.')
  let g=hubGrid()
- hubCard(g,'brain','RM encefalo · MNI152','Tre piani sincronizzati, coordinate e contrasto.',()=>lesson('mri'),'Dataset disponibile')
- for(let k of ['tc-torace','tc-addome','tc-pelvi','rm-addome','rx'])hubCard(g,'scan-line',catalog[k][0],k==='rx'?'Due proiezioni e test di riconoscimento':'Tre piani, scorrimento e riconoscimento al tocco',()=>lesson(k),'Esame di ricerca')
+ g.remove();griglia(S,P.esami());g=hubGrid()
+ if(0)hubCard(g,'brain','RM encefalo · MNI152','Tre piani sincronizzati, coordinate e contrasto.',()=>lesson('mri'),'Dataset disponibile')
+ if(0)for(let k of ['tc-torace','tc-addome','tc-pelvi','rm-addome','rx'])hubCard(g,'scan-line',catalog[k][0],k==='rx'?'Due proiezioni e test di riconoscimento':'Tre piani, scorrimento e riconoscimento al tocco',()=>lesson(k),'Esame di ricerca')
  hubCard(g,'scan','Confronto RM locale','Due sequenze o pre e post-MDC su griglia comune.',compareMR,'Richiede due file NIfTI')
  put('<div class=source-note>Esami preacquisiti per lo studio. Il corpo dell’atlante proviene da altri dati.</div>')
 }
 function internals(){
- panel('Anatomia interna')
+ if(document.body.dataset.area!=='theory')setSection('theory');panel('Anatomia interna')
  for(let [label,keys] of [['Organi e apparati',['ear','eye','brain','incisor','heart','valves','larynx','copd','thyroid','breast','stomach','liver','pancreas','bowel','renal','bladder','adrenal','lymph','female','male','knee']],['Tessuti e cellule',['skin','connective','bone','muscle','epi','neuron']],['Accessi venosi',['access']]]){
- put('<h3>'+label+'</h3>')
- for(let k of keys)add(k==='copd'?'Bronchioli e alveoli':catalog[k][0],()=>lesson(k))
+ put('<h3>'+label+'</h3>');griglia(S,keys.map(k=>P.lab(k,0,k==='copd'?'Bronchioli e alveoli':undefined)))
  }
  add('Torna a Teoria',theoryHub)
 }
@@ -304,12 +338,13 @@ function scope(){
  ['Assistenza',Object.keys(procedure).length+' scenari. Gesti 3D ed Esame gesti valutano quattro movimenti vincolati. Gli altri scenari valutano le decisioni. Nessuna prova certifica la tecnica clinica.',proceduresHub],
  ['Imaging','Volumi preacquisiti, template cerebrale e radiografie. Il confronto locale richiede due serie NIfTI già registrate. Nessuna simulazione validata dell’acquisizione o refertazione.',imagingHub]
  ]){put('<h3>'+label+'</h3><p>'+description+'</p>');add('Apri · '+label,fn)}
- put('<small>Uso didattico. Manca una validazione clinica indipendente dei modelli.</small>')
+ put('<small>Uso didattico. I modelli sono semplificati e uniscono soggetti diversi.</small>')
 }
 function moreHub(){
- panel('Altri strumenti');hubIntro('IMPOSTAZIONI E SUPPORTO','Strumenti secondari raccolti qui per mantenere pulita la schermata principale.')
+ if(vetrina?.esci())setSection('altro')
+ panel('Altri strumenti');hubIntro('IMPOSTAZIONI E SUPPORTO','Impostazioni, appunti e fonti.')
  put('<p>Un tocco aggiunge una struttura. Due tocchi sulla struttura la rimuovono. Tieni premuto per isolare il gruppo. Due tocchi sullo sfondo azzerano la selezione. Allarga due dita sul dettaglio da ingrandire.</p>')
- add('Domande e risposte',()=>ask(pick||sel),'wide accent');add('Contenuti disponibili e limiti',scope);add('Seleziona più organi',()=>choose(pick||sel));add('Note e viste salvate',notes);add('Dimensione del testo',fontPanel);if(!nativo())add('Installa e condividi',install);add('Informazioni e privacy',()=>informazioni({panel,put,add,fonti:()=>$('#info').click()}),'wide on');add('Fonti, licenze e limiti',()=>$('#info').click())
+ add('Domande e risposte',()=>ask(pick||sel),'wide accent');add('Contenuti disponibili e limiti',scope);add('Seleziona più organi',()=>choose(pick||sel));add('Note e viste salvate',notes);add('Dimensione del testo',fontPanel);add('Cambia colore',()=>{document.body.dataset.tone=localStorage.atlasTone=document.body.dataset.tone==='iris'?'sea':'iris'});if(!nativo())add('Installa e condividi',install);add('Informazioni e privacy',()=>informazioni({panel,put,add,fonti:()=>$('#info').click()}),'wide on');add('Fonti, licenze e limiti',()=>$('#info').click())
 }
 let lastTap=null,isolated=null,condition="",lab=null,pick="",compare=[],draft=[],editing=false;
 import * as T from 'three'
@@ -517,8 +552,10 @@ labels();render()
 }
 function fly(to,d,dir=v(0,0,1)){anim={t:performance.now(),from:cam.position.clone(),old:controls.target.clone(),to,end:to.clone().addScaledVector(dir,d)};render()}
 function fit(items=members(sel)){let box=new T.Box3();for(let a of items)if(objs[a.id])box.expandByObject(objs[a.id]);if(box.isEmpty())return;let s=box.getSize(v()),mid=box.getCenter(v());plane.constant=mid.z;fly(mid,Math.max(ears[sel]?.length?.014:.05,Math.max(s.y,s.x/cam.aspect*(!mobile()&&innerWidth<1100?1.32:1),s.z)*(mobile()?3.6:2.65)),ears[sel]?v(/destr/.test(sel)?-1:1,0,.24).normalize():v(0,0,1))}
+let giro=0;const ASSE_Y=new T.Vector3(0,1,0),calma=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
 function tick(t){requestAnimationFrame(tick);if($("#work")||document.body.dataset.area&&!turn)return
 if(anim){let u=Math.max(0,Math.min(1,(t-anim.t)/850));u=u*u*(3-2*u);cam.position.lerpVectors(anim.from,anim.end,u);controls.target.lerpVectors(anim.old,anim.to,u);controls.update();dirty=true;if(u>=1)anim=null}
+if(vetrina?.eroeVisibile()&&!anim&&!calma&&!document.querySelector('dialog[open]')&&t-(giro||0)>30){const dt=Math.min(60,t-(giro||t)),o=cam.position.clone().sub(controls.target);o.applyAxisAngle(ASSE_Y,dt*.00016);cam.position.copy(controls.target).add(o);cam.lookAt(controls.target);giro=t;dirty=true}
 if((play||flow?.snap)&&!switching&&t-(tick.last||0)>=(r.isWebGLRenderer?32:100)){if(flow?.snap)flow.snap=false;else clock+=Math.min(.18,(t-(tick.last||t))/1000)*(flow?rate*bpm*.85/60:1);tick.last=t
  if(flow){flow.frame(clock,stroke);if(flow.n===8)updateTravel();dirty=true}
  let pulse=(clock%.85)/.85,vent=Math.sin(Math.PI*Math.min(1,Math.max(0,(pulse-.15)/.41)))**2
@@ -826,7 +863,7 @@ function next(){let options=members(practiceGroup).filter(a=>!/papillare|Valvola
 function answer(id){let ok=id===quiz;record(quiz,ok);localStorage.tot=+(localStorage.tot||0)+1;localStorage.ok=+(localStorage.ok||0)+Number(ok);let target=quiz;quiz='';tip.hidden=true;if(fdi(target)){pick=target;stack=[];refresh()}panel(ok?'Corretto!':'Hai selezionato '+name(id));put('<p>'+(fdi(target)?'FDI '+fdi(target)+' · ':'')+name(target)+' · '+(text[target]||get(target)?.g||'')+'</p>');add('Mostra '+name(target),()=>fdi(target)?openTooth(target):focusOn(target));add('Prossima domanda',()=>{pick='';stack=[];close();next()});add('Fine quiz',study)}
 Object.assign(text,{'Terminal ileum':'Ultimo segmento dell’ileo, in prossimità della valvola ileocecale. È una sede frequente della malattia di Crohn.','Ileocecal valve':'Tra ileo e cieco, regola il passaggio del contenuto intestinale.','Hepatic flexure':'Curva tra colon ascendente e trasverso, vicino al fegato.','Splenic flexure':'Curva tra colon trasverso e discendente, vicino alla milza.',Encefalo:'Esplora i due emisferi. Apri Interno per la sezione con corteccia, nuclei profondi e ventricoli.',Muscoli:'Isola il muscolo e apri Interno per vedere fascicoli, fibre e sarcomeri.'})
 $('#info').onclick=()=>{panel('Fonti e crediti');put('<p>Atlante didattico sperimentale. Due modelli parziali. Cute, cuore, intestino e selezione degli organi pelvici variano per sesso. Gli altri sistemi sono condivisi. I modelli provengono da soggetti diversi e possono sovrapporsi. Nomi e segmentazioni possono contenere errori. Verifica sui testi del corso prima dell’uso clinico.</p><p>Modelli di riferimento <a target="_blank" href="https://humanatlas.io/3d-reference-library">Human Reference Atlas</a>, HuBMAP e Visible Human Project, NLM, CC BY 4.0. Riduzione, conversione e riposizionamento.</p><p>Modelli adattati da <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank">Z-Anatomy</a>, Gauthier Kervyn e Kousaku Okubo. BodyParts3D, The Database Center for Life Science. Traduzioni italiane di Paola Perin, Daniele Cossellu ed Elisa Vivado. Geometrie ridotte, segmentate e ricolorate. Reni, pelvi renale, orecchio interno e ossicini sono geometrie originali di TALITHA. Modello adattato e codice originale sotto <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><p><a href="crediti.txt" target="_blank">Crediti completi</a> · <a href="registro.txt" target="_blank">Registro delle risorse</a> · <a href="sorgente.txt" target="_blank">Codice</a></p>'+ref)}
-$('#find').onclick=()=>{quiz='';search()};$('#open').onclick=()=>{setSection('atlas');close();L.hidden=false;$('#open').hidden=true;render()};$('#atlas').onclick=()=>{setSection('atlas');reset()};$('#pathologies').onclick=pathologiesHub;$('#exercises').onclick=exercisesHub;$('#imaging').onclick=imagingHub;$('#theory').onclick=theoryHub;$('#more').onclick=moreHub
+$('#find').onclick=()=>{quiz='';if(mobile()||document.body.dataset.area||vetrina?.attiva())setSection('cerca');search()};$('#open').onclick=()=>{setSection('atlas');close();L.hidden=false;$('#open').hidden=true;render()};$('#atlas').onclick=()=>{setSection('atlas');reset()};$('#pathologies').onclick=pathologiesHub;$('#exercises').onclick=exercisesHub;$('#imaging').onclick=imagingHub;$('#theory').onclick=theoryHub;$('#more').onclick=moreHub
 setupControls()
 const sets={Colon:large.slice(1,-1),'Colon prossimale':large.slice(0,4),'Colon distale':large.slice(5,7),'Intestino tenue':gut.slice(0,4),'Intestino crasso':gut.slice(4)}
 Object.assign(text,{'Colon prossimale':'Nella convenzione clinica qui usata, è il tratto iniziale del crasso dal cieco fino alla flessura splenica. Comprende cieco, ascendente, flessura epatica e trasverso. Il limite cambia secondo la classificazione.', 'Colon distale':'A valle della flessura splenica si trovano colon discendente e sigma. Il retto segue il sigma e viene indicato separatamente.', 'Intestino tenue':'Comprende duodeno, digiuno e ileo. Riceve il contenuto gastrico attraverso il piloro e termina alla valvola ileocecale.', 'Intestino crasso':'Comprende cieco con appendice, colon, retto e canale anale. Riassorbe acqua ed elettroliti. Il canale anale non è segmentato qui.', 'Bile duct':'Il coledoco porta la bile al duodeno.', 'Pancreatic duct':'Trasporta il succo pancreatico verso il duodeno.',Duodenum:'Il duodeno è il primo tratto del tenue. Inizia al piloro, circonda la testa del pancreas formando una C e prosegue nel digiuno. Riceve bile e succo pancreatico.',Stomach:'Lo stomaco riceve il cibo dall’esofago attraverso il cardias e riversa il chimo nel duodeno attraverso il piloro.', 'Valvola mitrale':'Valvola tra atrio sinistro e ventricolo sinistro. Si chiude durante la contrazione ventricolare.', 'Valvola tricuspide':'Valvola tra atrio destro e ventricolo destro.', 'Valvola aortica':'Valvola tra ventricolo sinistro e aorta.', 'Valvola polmonare':'Valvola tra ventricolo destro e tronco polmonare.', 'Left atrium':'Riceve sangue dalle vene polmonari e comunica con il ventricolo sinistro.', 'Right atrium':'Riceve il sangue delle vene cave e del seno coronario.', 'Left ventricle':'Spinge il sangue nell’aorta.', 'Right ventricle':'Spinge il sangue verso i polmoni attraverso il tronco polmonare.'})
@@ -848,7 +885,7 @@ async function patologia3d(t,muto=false){
  if(!muto){S3.segna(lesioni.segni);pannelloPatologia(t);if(mobile())inquadra(fuoco.length?fuoco:prim,q.d,q.z||1.35)}
 }
 function pannelloPatologia(t){
- const l=archivio.map(a=>a[0]).filter(x=>scene3d[x]),i=l.indexOf(t),q=scene3d[t];panel(t);put('<small>'+(autori.get(t)?.[1]||'')+' · ALTERAZIONE IN 3D</small><p></p><div class=wrap></div>');S.querySelector('p').textContent=q.n
+ const l=archivio.map(a=>a[0]).filter(x=>scene3d[x]),i=l.indexOf(t),q=scene3d[t];panel(t);put('<small>'+(autori.get(t)?.[1]||'')+' · ALTERAZIONE IN 3D</small><p></p><div class=wrap></div>');S.querySelector('p').textContent=q.n;S.querySelector('p').before(etichettaIA())
  const w=S.querySelector('.wrap:last-of-type');let normale=false;const b=html('Confronta con il normale',()=>{normale=!normale;if(lesioni)lesioni.g.visible=!normale;if(stile){stile._c??=stile.col;stile.col=normale?new Map():stile._c}S3.segna(normale?[]:lesioni?.segni);b.textContent=normale?'Mostra la patologia':'Confronta con il normale';refresh()},'on');w.append(b)
  w.append(html('Scheda clinica',()=>recordPage(autori.get(t)),''));w.append(html('Mettiti alla prova',()=>Q3.avvia('patologie'),''))
  const n=document.createElement('div');n.className='wrap';S.append(n);if(i>0)n.append(html('← '+l[i-1],()=>patologia3d(l[i-1]),''));if(i<l.length-1)n.append(html(l[i+1]+' →',()=>patologia3d(l[i+1]),''))
@@ -863,13 +900,24 @@ S3=strumenti({S,main:$('main'),canvas:c,html,panel,put,add,toast,name,get,parts,
 avviaNativo();avvisoIniziale()
 Q3=quiz3d({centro:id=>{const o=objs[id];if(!o)return null;return o.userData.centro||=new T.Box3().setFromObject(o).getCenter(v())},S,html,panel,put,add,name,icon,icone:icons,all:()=>all,get,gruppo,focusOn,testo:id=>text[id]||'',sesso:()=>sex,area:k=>S3.areaCasuale(k),patologia:patologia3d,scheda:t=>{setSection('pathologies');recordPage(autori.get(t))},sistema:t=>autori.get(t)?.[1],mostraSegni:()=>lesioni&&S3.segna(lesioni.segni),practice:()=>{setSection('exercises');practice()},reperi:()=>S3.scegliOsso(),indietro:()=>exercisesHub()})
 tools();layers();if(mobile())hideLayers()
-if(window.ResizeObserver)portal({actions:{atlas:reset,studio:()=>ambiente('studio'),pratica:()=>ambiente('pratica')},restore:async x=>{
- if(x.kind==='exercise'&&x.key==='bp')return auscultate()
- if(x.kind==='card'){let item=archivio.find(a=>a[0]===x.key);if(item)return recordPage(item)}
- if(x.kind==='slide')return specimens(x.key)
- if(x.kind==='body'){if(sex!==x.sex)await switchModel(x.sex);if(sex===x.sex)return openResult(x.key);return toast('Modello non disponibile')}
- if(Object.hasOwn(catalog,x.key))lesson(x.key,x.stage,'',x)
-},resize,icons,reset})
+const chiaveVista=l=>[...anatomy.groups.keys()].find(k=>anatomy.groups.get(k).label===l)
+const tintaLab=k=>/^(heart|valves|cycle|circulation|vte|plaque)/.test(k)?'Cardiovascolare':/^(brain|neuron|eye|ear|nerveD|retinaD)/.test(k)?'Nervoso':/^(renal|bladder|kidneyD)/.test(k)?'Urinario':/^(liver|stomach|pancreas|bowel|incisor|crohn|rcu|mega)/.test(k)?'Digerente':/^(copd|larynx)/.test(k)?'Respiratorio':/^(thyroid|adrenal|diabetes|fat)/.test(k)?'Endocrino':/^(breast|female|male)/.test(k)?'Riproduttivo':/^(knee|muscle|bone)/.test(k)?'Muscoloscheletrico':/^(skin|general)/.test(k)?'Tegumentario':/^lymph/.test(k)?'Linfatico':/^(epi|connective)/.test(k)?'micro':'pratica'
+async function riapri(x){
+ if(Object.hasOwn(catalog,x.key)&&!['exercise','card','slide','body'].includes(x.kind))return lesson(x.key,x.stage,'',x)
+ return dalla(async()=>{
+  if(x.kind==='exercise'&&x.key==='bp'){setSection('exercises');return auscultate()}
+  if(x.kind==='card'){let item=autori.get(x.key);if(item)return recordPage(item)}
+  if(x.kind==='slide')return specimens(x.key)
+  if(x.kind==='body'){if(sex!==x.sex)await switchModel(x.sex);if(sex===x.sex)return openResult(x.key);return toast('Modello non disponibile')}
+ })()
+}
+P=pagine({catalog,autori,archivio,lesson,tintaLab,chiaveVista,visibile:visibile3d,preferiti:salvatiCasa,riapri,
+ scheda:t=>dalla(()=>{const casa=document.body.dataset.area;if(!casa)setSection('pathologies');recordPage(autori.get(t))})(),
+ vista:(k,t,l)=>dalla(()=>{ricorda({t,tipo:'vista',k:l});return focusOn(k)})(),percorso:i=>dalla(()=>{setSection('atlas');return S3.percorso(i)})(),
+ quiz:m=>dalla(()=>{setSection('atlas');return Q3.avvia(m)})(),
+ indice:dalla(()=>{setSection('atlas');atlasIndex()}),patologie:dalla(()=>pathologiesHub()),esercizi:dalla(()=>exercisesHub()),interni:dalla(()=>internals()),fisiologia:dalla(()=>physiologyHub()),radiologia:dalla(()=>imagingHub()),microscopia:dalla(()=>microHub()),procedure:dalla(()=>proceduresHub()),generale:dalla(()=>generalHub()),teoria:dalla(()=>theoryHub())})
+if(window.ResizeObserver)vetrina=portal({azioni:{atlante:()=>{vetrina.esci();ritorno='';atlanteDaCasa=false;setSection('atlas');reset()},cerca:()=>$('#find').click(),altro:moreHub,esercizi:dalla(()=>exercisesHub())},riempi:el=>P.casa(el),resize,icons,reset,posa:()=>fly(v(0,mobile()?1.12:1.05,0),mobile()?2.75:2.5)})
+barra([['home','house','Home',()=>vetrina.attiva()?$('#campus').scrollTo({top:0,behavior:'smooth'}):vetrina.casa(true)],['atlante','layers-3','Atlante',()=>{vetrina.esci();daCasa=ritorno='';atlanteDaCasa=false;setSection('atlas');reset()}],['patologie','activity','Patologie',()=>{vetrina.esci();daCasa='';pathologiesHub();daCasa='Patologie'}],['esercizi','target','Esercizi',()=>{vetrina.esci();exercisesHub();daCasa='Esercizi'}],['cerca','search','Cerca',()=>{vetrina.esci();setSection('cerca');quiz='';search();daCasa='Cerca'}]]);icons()
 indietro({livello,sali})
 tick(0);await Promise.all(base.map(load));tip.hidden=true;refresh();prepareStage()
 function software(c=$('main canvas'),isLab=false){
@@ -1070,7 +1118,7 @@ function install(){
  put('<p>Su iPad o iPhone apri il link in Safari. Scegli Condividi → Aggiungi alla schermata Home. Se disponibile, attiva Apri come app web. Tocca Aggiungi.</p><p>Su computer o Android cerca Installa app nel menu del browser.</p>')
  if(navigator.share)add('Condividi atlante',()=>navigator.share({title:'TALITHA · Medical Education',url}).catch(()=>{}),'wide accent')
  add('Copia link',async()=>{try{await navigator.clipboard.writeText(url);toast('Link copiato')}catch{prompt('Copia il link',url)}})
- put('<p>Chiunque abbia il link può esplorare l’atlante. Note e schede personali restano locali e potrebbero essere separate tra Safari e l’app.</p><hr><h3>Studio offline</h3><p>Apri l’app dalla Home prima del download. Servono circa 95 MB. Il dispositivo può liberare lo spazio in seguito.</p><p id=progress role=status></p>')
+ put('<p>Chiunque abbia il link può esplorare l’atlante. Note e schede personali restano locali e potrebbero essere separate tra Safari e l’app.</p><hr><h3>Studio offline</h3><p>Apri l’app dalla Home prima del download. Servono circa 100 MB. Il dispositivo può liberare lo spazio in seguito.</p><p id=progress role=status></p>')
  let status=$('#progress')
  add('Scarica per uso offline',async e=>{
  let b=e.currentTarget;b.disabled=true
@@ -1521,6 +1569,7 @@ function nearWord(a,b){
 function search(){
  panel('Cerca')
  put('<input type=search id=q placeholder="Struttura, patologia, tessuto…" aria-label="Cerca nel catalogo"><div id=res></div>')
+ {const b=document.createElement('div');b.className='cercaBox';b.innerHTML=icon('search');$('#q').before(b);b.append($('#q'));icons()}
  let q=$('#q'),res=$('#res'),index=[]
  const aliases={Encefalo:'cervello brain',Cuore:'heart cardiaco',Polmoni:'polmone lungs',Cute:'pelle skin',Utero:'uterus',cervix:'collo uterino cervice',Ovaie:'ovaio ovaries','Tube uterine':'tube di falloppio salpingi','Sigmoid colon':'sigma',Caecum:'cieco',Stomach:'gastrico stomach stomaco',Intestino:'bowel intestine',Colon:'colon', 'Colon prossimale':'colon destro','Colon distale':'colon sinistro', 'Urinary bladder':'vescica urinaria'}
  function item(title,alias,group,fn){index.push({title,group,fn,words:terms(title+' '+alias)})}
@@ -1553,6 +1602,7 @@ function search(){
  q.oninput=()=>{
   let words=terms(q.value);res.replaceChildren()
   if(!words.length){
+   if(document.body.dataset.area){griglia(res,P.sfoglia(),'larga');res.append(html('Fai una domanda',()=>ask(pick||sel),'wide'));icons();return}
    res.append(html('Torrente circolatorio',()=>startFlow()))
    res.append(html('Fai una domanda',()=>ask(pick||sel),'wide accent'))
    for(let id of ['Intestino','Cuore','Encefalo',...Object.keys(regional),'Vene','Arterie'])res.append(html(id,()=>openResult(id)))
@@ -1576,6 +1626,6 @@ function search(){
   }
   res.append(html('Cerca tra le domande',()=>ask(pick||sel,q.value)))
  }
- q.oninput();q.focus()
+ q.oninput();if(!mobile())q.focus()
 }
 

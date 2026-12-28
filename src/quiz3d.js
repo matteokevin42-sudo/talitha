@@ -1,7 +1,7 @@
 // Esercizi sul corpo in 3D. Dieci domande per volta, punteggio e ripasso degli errori salvati sul dispositivo.
 import {schedaMuscolo,CAMPI} from './muscoli.js'
 import {scene3d} from './patologie3d.js'
-const mescola=a=>{a=a.slice();for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const mescola=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const uno=a=>a[Math.floor(Math.random()*a.length)]
 const legge=()=>{try{return JSON.parse(localStorage['talitha.quiz']||'{}')}catch{return {}}},scrive=v=>{try{localStorage['talitha.quiz']=JSON.stringify(v)}catch{}}
 export const MODI={

@@ -41,7 +41,7 @@ SENZA SORPRESE
 • Dopo l’installazione l’atlante funziona senza rete.
 
 IMPORTANTE
-TALITHA è uno strumento di studio. Non è un dispositivo medico e non diagnostica, tratta, cura o previene alcuna condizione medica. I testi sono scritti con l’aiuto dell’intelligenza artificiale e non sono stati revisionati da un professionista sanitario: verificali sulle fonti collegate e segui docenti, protocolli e linee guida. Per la tua salute rivolgiti a un medico.
+TALITHA è uno strumento di studio. Non è un dispositivo medico e non diagnostica, tratta, cura o previene alcuna condizione medica. I testi possono contenere errori: verificali sulle fonti collegate e segui docenti, protocolli e linee guida. Per la tua salute rivolgiti a un medico.
 
 Modelli 3D derivati da Z-Anatomy (CC BY-SA 4.0) e BodyParts3D (CC BY 4.0). Codice sorgente e modelli modificati sono pubblici: github.com/matteokevin42-sudo/talitha
 

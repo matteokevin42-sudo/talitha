@@ -1,4 +1,4 @@
-# TALITHA – Medical Education · v29
+# TALITHA – Medical Education · v30
 
 - `src/` codice, `src/sezioni.js` apre o blocca le sezioni (stato: pronta / prossimamente)
 - `risorse/` modelli 3D, volumi e immagini
@@ -9,7 +9,12 @@
 
 Compilazione: `npm install`, poi `npm run build`. Per le app: `npm run app` (Node 24 o successivo).
 Per provarla sul computer serve un piccolo server: `npx serve dist` (aprire index.html con doppio clic non basta).
-Licenza del codice: CC BY-SA 4.0. Uso didattico, senza validazione clinica.
+Licenza del codice: CC BY-SA 4.0. Uso didattico.
+
+## Versione 30
+- Nuova pagina iniziale con file scorrevoli e copertine 3D, barra fissa delle sezioni, schede delle patologie con immagine.
+- `src/vetrina.js` grafica, `src/pagine.js` contenuti, `icona/copertine.py` genera le copertine in `risorse/copertine`.
+- Le schede sulle malattie riportano "Testo creato con l’IA" (Regolamento UE 2024/1689, articolo 50).
 
 ## Versione 29
 - Tutte le 119 patologie mostrano l’alterazione in 3D sul corpo, con confronto con il normale.

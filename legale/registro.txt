@@ -1,5 +1,5 @@
 TALITHA – Medical Education · Registro di provenienza · 28 dicembre 2026
-Stato di sviluppo per uso formativo. Revisione clinica e commerciale aperta.
+Stato di sviluppo per uso formativo. 
 
 Atlante e ricostruzioni
 • Z-Anatomy, BodyParts3D e derivati. Attribuzioni e condizioni in crediti.txt. Il documento indica CC BY-SA 4.0 prima del 2027 e CC BY-NC-SA 4.0 dal 2027. Archiviare prove di versione e data di acquisizione per ciascun modello. Verificare termini e obblighi prima della vendita.
@@ -29,7 +29,7 @@ Imaging
 
 Dipendenze da controllare prima degli store
 • Three.js e fflate, licenze MIT. Icone Lucide, ISC con singoli contributi sotto MIT. Conservare attribuzioni e avvisi delle versioni incluse. Ricontrollare le condizioni di distribuzione di tutti gli asset.
-• Preferiti, note e progressi sono locali. Non inserire dati di pazienti. Servono revisione privacy, revisione professionale dei contenuti, test su iPad e Android e audit completo dei diritti per la distribuzione commerciale.
+• Preferiti, note e progressi sono locali. Non inserire dati di pazienti.
 
 Avvisi delle dipendenze
 

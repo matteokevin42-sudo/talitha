@@ -1,5 +1,5 @@
 // Approfondimento delle schede di patologia.
-// Testi didattici originali, senza dosi. Revisione clinica indipendente aperta.
+// Testi didattici originali, senza dosi.
 // titolo: [segni e sintomi, diagnosi, trattamento, assistenza infermieristica, evoluzione e segnali d'allarme]
 export const VOCI=['Segni e sintomi','Diagnosi','Trattamento','Assistenza infermieristica','Evoluzione e segnali d’allarme']
 export const clinica={

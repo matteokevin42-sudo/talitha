@@ -1,6 +1,6 @@
 // Schede delle ricostruzioni di torace, bacino e tessuti.
 const os=(t,p)=>['OpenStax · Anatomy and Physiology 2e · §'+t+' · 2022','https://openstax.org/books/anatomy-and-physiology-2e/pages/'+p]
-const lim=t=>['Limiti',t+' Ricostruzione originale a scopo didattico, con proporzioni e colori adattati. Revisione anatomica indipendente aperta.']
+const lim=t=>['Limiti',t+' Ricostruzione originale a scopo didattico, con proporzioni e colori adattati.']
 export const schede2={
  heart:['Cuore in sezione','Cuore','cuore atrio ventricolo setto miocardio endocardio epicardio pericardio nodo senoatriale atrioventricolare his purkinje conduzione coronarie corde tendinee',['Quattro camere','Sistema di conduzione','Strati della parete'],[
   ['Quattro camere','Il cuore è visto da davanti: la parte destra si trova a sinistra di chi guarda. Gli atri ricevono il sangue, i ventricoli lo spingono nelle arterie. La parete del ventricolo sinistro è più spessa perché lavora contro la pressione sistemica.'],

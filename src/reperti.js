@@ -9,7 +9,7 @@ export const slides=[
 const licenses={'CC BY 4.0':'licenses/by/4.0','CC BY-SA 3.0':'licenses/by-sa/3.0','CC0 1.0':'publicdomain/zero/1.0'}
 const el=(p,t,x='',c='')=>{let n=document.createElement(t);n.textContent=x;n.className=c;p.append(n);return n}
 const button=(p,x,f,c='')=>{let b=el(p,'button',x,c);b.onclick=f;return b}
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 export function specimenStats(){try{return JSON.parse(localStorage.atlasSpecimens||'{}')}catch{return {}}}
 export function microscope(open3d,start=0,mode='study'){
  const d=el(document.body,'dialog');d.id='specimen';d.innerHTML='<style>\

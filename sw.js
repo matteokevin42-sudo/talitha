@@ -6,7 +6,7 @@ self.addEventListener('fetch',e=>{
  let nav=e.request.mode==='navigate'
  if(nav&&!['/','/index.html'].includes(u.pathname))return
  e.respondWith((async()=>{
- let c=await caches.open('talitha-v29'),cached=await c.match(nav?'./index.html':e.request,{ignoreSearch:true})
+ let c=await caches.open('talitha-v30'),cached=await c.match(nav?'./index.html':e.request,{ignoreSearch:true})
  if(cached&&!nav)return cached
  try{return await fetch(e.request)}catch(err){if(cached)return cached;throw err}
  })())
