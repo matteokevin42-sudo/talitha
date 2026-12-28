@@ -24,6 +24,6 @@ export async function salvaFile(z,n){
  const a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
 }
 export function avviaNativo(){
- if(!nativo())return;document.body.classList.add('nativo')
- App.addListener('backButton',({canGoBack})=>{const d=[...document.querySelectorAll('dialog[open]')].pop();if(d?.id==='avviso')return;canGoBack?history.back():App.exitApp()})
+ if(!nativo())return;document.documentElement.classList.add('nativo')
+ App.addListener('backButton',()=>{const d=[...document.querySelectorAll('dialog[open]')].pop();if(d?.id==='avviso')return;history.state?.t>0?history.back():App.exitApp()})
 }
