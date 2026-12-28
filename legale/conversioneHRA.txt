@@ -1,0 +1,55 @@
+import numpy as np,trimesh as t,json,gzip,glob,re,os
+out='/workspace/sites/atlas/dist/'
+base=json.load(open('old.json'))
+def read(g):
+ b=gzip.open(out+g+'.bin').read();i=0
+ for a in base[g]:
+  j=i+6*a[3]+2*a[4];yield a,b[i:j];i=j
+def write(g,rows,suffix=''):
+ D[g]=[r[0] for r in rows];gzip.open(out+g+suffix+'.bin','wb',compresslevel=5).write(b''.join(r[1] for r in rows))
+def mesh(x,it,m,scale,shift,limit=80000):
+ m.merge_vertices(merge_tex=True,merge_norm=True)
+ if len(m.faces)>limit:m=m.simplify_quadric_decimation(face_count=limit)
+ v=(m.vertices*scale+shift)[:,[0,2,1]]*[1,-1,1]
+ assert len(v)<65535
+ return [x,it,'',len(v),m.faces.size],(v*16000).round().astype('<i2').tobytes()+m.faces.astype('<u2').tobytes()
+def gl(f):
+ s=t.load(f+'.glb')
+ return {i[5:]:o for i,o in s.geometry.items()}
+for sex in ['F','M']:
+ D=base.copy();female=sex=='F'
+ a=[];b=[]
+ for l in glob.glob('meta[0-9]*'):
+  for line in open(l):
+   x,m,n,nt,path,lo,hi=json.loads(line)
+   if not m:continue
+   if m[0] in ['Brain','Cerebellum','Frontal lobe','Temporal lobe','Occipital lobe','Parietal lobe','Brain-Inner','Nucleus','LCR','White matter'] and lo[2]>1.48 and n<65536:
+    a.append(x)
+    if x not in [r[0] for r in base['Nervoso']]:
+     it=next((v.split(';')[6] for v in open('TA2.csv') if ';'+re.sub(r'\.[lr]$','',x)+';' in v),x)
+     b.append(([x,it+(' · sx' if x.endswith('.l') else ' · dx' if x.endswith('.r') else ''),'',n,nt*3],open(path,'rb').read()))
+ if female:
+  rows=list(read('Nervoso'));write('Encefalo',[(i,r) for i,r in rows if i[0] in a]+b);write('Nervoso',[(i,r) for i,r in rows if i[0] not in a],'2')
+  m=next(iter(gl('Skin').values()));write('Cute',[mesh('Female skin','Cute femminile',m,1.02,[.005,.811,.045],105000)],'F')
+ else:
+  D['Encefalo']=DF['Encefalo'];D['Nervoso']=DF['Nervoso']
+ heart=gl('Heart' if female else 'M_Heart')
+ names=['Setto interventricolare','Atrio sinistro','Ventricolo sinistro','Atrio destro','Ventricolo destro','Muscolo papillare anteriore','Muscolo papillare anterolaterale','Muscolo papillare mediale','Muscolo papillare posteriore','Muscolo papillare posteromediale','Valvola aortica','Valvola polmonare','Valvola mitrale','Valvola tricuspide']
+ order=list(range(14)) if female else [12,13,10,11,5,6,7,8,9,1,3,4,0,2]
+ write('Cuore',[mesh({1:'Left atrium',2:'Left ventricle',3:'Right atrium',4:'Right ventricle'}.get(i,names[i]),names[i],m,1,[-.01,.85,.092] if female else [0,.82,0]) for i,m in zip(order,heart.values())],sex)
+ rows=[(i,r) for i,r in read('Digerente') if i[0] in ['Liver','Stomach','Pancreas','Oesophagus','Gallbladder']]
+ big=gl('SBU_'+sex+'_Intestine_Large');small=gl('F_Small_Intestine' if female else 'VH_M_Small_Intestine')
+ for x,it,k in [('Duodenum','Duodeno','duoden'),('Jejunum','Digiuno','jeje' if female else 'jeju'),('Ileum','Ileo','ileum$'),('Terminal ileum','Ileo terminale','ileum_terminal'),('Ileocecal valve','Valvola ileocecale','ileocecal'),('Caecum','Cieco','caecum'),('Vermiform appendix','Appendice vermiforme','vermiform'),('Ascending colon','Colon ascendente','ascending_colon'),('Hepatic flexure','Flessura epatica','hepatic_flexure'),('Transverse colon','Colon trasverso','transverse_colon'),('Splenic flexure','Flessura splenica','splenic_flexure'),('Descending colon','Colon discendente','descending_colon'),('Sigmoid colon','Colon sigmoideo','sigmoid_colon'),('Rectum','Retto','rectum')]:
+  ms=[o for key,o in {**big,**small}.items() if re.match(k,key)]
+  rows.append(mesh(x,it,t.util.concatenate(ms),[.91,1,.91] if female else [.83,.75,.73],[.005,.83,.052] if female else [-.011,.832,-.005]))
+ write('Digerente',rows,sex)
+ rows=[(i,r) for i,r in read('Visceri') if not female or not i[0].startswith(('Testis','Prostate','Urinary bladder'))]
+ if female:
+  for f,it in [('Uterus','Utero'),('Ovary_L','Ovaio sinistro'),('Ovary_R','Ovaio destro'),('Fallopian_Tube_L','Tuba uterina sinistra'),('Fallopian_Tube_R','Tuba uterina destra'),('F_Urinary_Bladder','Vescica')]:
+   ms=gl(f)
+   if f=='Uterus':
+    for j,(k,o) in enumerate(ms.items()):rows.append(mesh(k,['Ostio tubarico','Corpo uterino','Fondo uterino','Corni uterini','Segmento uterino inferiore','Parete posteriore uterina','Parete anteriore uterina','Cervice','Orifizio uterino interno','Orifizio uterino esterno'][j],o,1,[.013,.825,.055]))
+   else:rows.append(mesh(f if f!='F_Urinary_Bladder' else 'Urinary bladder',it,t.util.concatenate(list(ms.values())),1,[.013,.825,.055]))
+  write('Visceri',rows,'F');DF=D
+ json.dump(D,open(out+'data'+sex+'.json','w'),ensure_ascii=False)
+ print(sex,len(D['Encefalo']))

@@ -1,0 +1,395 @@
+{
+ "rm-addome": [
+  {
+   "id": 1,
+   "title": "Milza",
+   "point": [
+    74,
+    126,
+    40
+   ],
+   "v": 2166,
+   "f": 4310
+  },
+  {
+   "id": 2,
+   "title": "Rene destro",
+   "point": [
+    228,
+    117,
+    19
+   ],
+   "v": 3192,
+   "f": 6380
+  },
+  {
+   "id": 3,
+   "title": "Rene sinistro",
+   "point": [
+    110,
+    116,
+    33
+   ],
+   "v": 3011,
+   "f": 5986
+  },
+  {
+   "id": 4,
+   "title": "Colecisti",
+   "point": [
+    220,
+    198,
+    43
+   ],
+   "v": 1614,
+   "f": 3224
+  },
+  {
+   "id": 5,
+   "title": "Esofago",
+   "point": [
+    150,
+    156,
+    62
+   ],
+   "v": 1985,
+   "f": 3920
+  },
+  {
+   "id": 6,
+   "title": "Fegato",
+   "point": [
+    236,
+    152,
+    44
+   ],
+   "v": 5984,
+   "f": 11882
+  },
+  {
+   "id": 7,
+   "title": "Stomaco",
+   "point": [
+    119,
+    170,
+    50
+   ],
+   "v": 2922,
+   "f": 5840
+  },
+  {
+   "id": 8,
+   "title": "Aorta",
+   "point": [
+    145,
+    140,
+    71
+   ],
+   "v": 1392,
+   "f": 2728
+  },
+  {
+   "id": 9,
+   "title": "Vena cava inferiore",
+   "point": [
+    182,
+    156,
+    51
+   ],
+   "v": 1351,
+   "f": 2644
+  },
+  {
+   "id": 10,
+   "title": "Pancreas",
+   "point": [
+    115,
+    163,
+    38
+   ],
+   "v": 2595,
+   "f": 5190
+  },
+  {
+   "id": 11,
+   "title": "Surrene destro",
+   "point": [
+    193,
+    142,
+    43
+   ],
+   "v": 944,
+   "f": 1892
+  },
+  {
+   "id": 12,
+   "title": "Surrene sinistro",
+   "point": [
+    126,
+    134,
+    43
+   ],
+   "v": 1934,
+   "f": 3888
+  },
+  {
+   "id": 13,
+   "title": "Duodeno",
+   "point": [
+    193,
+    201,
+    40
+   ],
+   "v": 2784,
+   "f": 5572
+  }
+ ],
+ "tc-addome": [
+  {
+   "id": 1,
+   "title": "Milza",
+   "point": [
+    69,
+    58,
+    153
+   ],
+   "v": 3955,
+   "f": 7910
+  },
+  {
+   "id": 2,
+   "title": "Rene destro",
+   "point": [
+    159,
+    58,
+    101
+   ],
+   "v": 2240,
+   "f": 4476
+  },
+  {
+   "id": 3,
+   "title": "Rene sinistro",
+   "point": [
+    82,
+    63,
+    81
+   ],
+   "v": 2286,
+   "f": 4564
+  },
+  {
+   "id": 4,
+   "title": "Colecisti",
+   "point": [
+    171,
+    113,
+    133
+   ],
+   "v": 2684,
+   "f": 5364
+  },
+  {
+   "id": 5,
+   "title": "Esofago",
+   "point": [
+    107,
+    83,
+    180
+   ],
+   "v": 3294,
+   "f": 6534
+  },
+  {
+   "id": 6,
+   "title": "Fegato",
+   "point": [
+    155,
+    96,
+    180
+   ],
+   "v": 6370,
+   "f": 12760
+  },
+  {
+   "id": 7,
+   "title": "Stomaco",
+   "point": [
+    131,
+    137,
+    124
+   ],
+   "v": 4239,
+   "f": 8478
+  },
+  {
+   "id": 10,
+   "title": "Pancreas",
+   "point": [
+    130,
+    97,
+    108
+   ],
+   "v": 2289,
+   "f": 4578
+  },
+  {
+   "id": 11,
+   "title": "Surrene destro",
+   "point": [
+    134,
+    70,
+    137
+   ],
+   "v": 981,
+   "f": 1970
+  },
+  {
+   "id": 13,
+   "title": "Duodeno",
+   "point": [
+    133,
+    96,
+    85
+   ],
+   "v": 1743,
+   "f": 3486
+  },
+  {
+   "id": 14,
+   "title": "Colon",
+   "point": [
+    152,
+    143,
+    56
+   ],
+   "v": 7050,
+   "f": 14002
+  },
+  {
+   "id": 20,
+   "title": "Intestino tenue",
+   "point": [
+    67,
+    137,
+    120
+   ],
+   "v": 10110,
+   "f": 20212
+  }
+ ],
+ "tc-torace": [
+  {
+   "id": 5,
+   "title": "Esofago",
+   "point": [
+    108,
+    81,
+    56
+   ],
+   "v": 1638,
+   "f": 3272
+  },
+  {
+   "id": 15,
+   "title": "Lobo inferiore sinistro",
+   "point": [
+    83,
+    43,
+    74
+   ],
+   "v": 2868,
+   "f": 5800
+  },
+  {
+   "id": 16,
+   "title": "Lobo inferiore destro",
+   "point": [
+    157,
+    54,
+    87
+   ],
+   "v": 3309,
+   "f": 6666
+  },
+  {
+   "id": 17,
+   "title": "Lobo medio destro",
+   "point": [
+    177,
+    110,
+    93
+   ],
+   "v": 4745,
+   "f": 9510
+  },
+  {
+   "id": 18,
+   "title": "Lobo superiore sinistro",
+   "point": [
+    62,
+    75,
+    104
+   ],
+   "v": 4249,
+   "f": 8530
+  },
+  {
+   "id": 19,
+   "title": "Lobo superiore destro",
+   "point": [
+    159,
+    81,
+    122
+   ],
+   "v": 3494,
+   "f": 6988
+  },
+  {
+   "id": 21,
+   "title": "Trachea",
+   "point": [
+    115,
+    86,
+    145
+   ],
+   "v": 1164,
+   "f": 2324
+  }
+ ],
+ "tc-pelvi": [
+  {
+   "id": 14,
+   "title": "Colon",
+   "point": [
+    122,
+    59,
+    31
+   ],
+   "v": 7005,
+   "f": 13894
+  },
+  {
+   "id": 20,
+   "title": "Intestino tenue",
+   "point": [
+    108,
+    144,
+    98
+   ],
+   "v": 5128,
+   "f": 10076
+  },
+  {
+   "id": 22,
+   "title": "Vescica",
+   "point": [
+    110,
+    95,
+    57
+   ],
+   "v": 1944,
+   "f": 3888
+  }
+ ]
+}

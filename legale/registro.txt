@@ -1,0 +1,80 @@
+TALITHA – Medical Education · Registro di provenienza · 28 dicembre 2026
+Stato di sviluppo per uso formativo. Revisione clinica e commerciale aperta.
+
+Atlante e ricostruzioni
+• Z-Anatomy, BodyParts3D e derivati. Attribuzioni e condizioni in crediti.txt. Il documento indica CC BY-SA 4.0 prima del 2027 e CC BY-NC-SA 4.0 dal 2027. Archiviare prove di versione e data di acquisizione per ciascun modello. Verificare termini e obblighi prima della vendita.
+• Z-Anatomy, distribuzione negli store. Il 28 dicembre 2026, in risposta alla richiesta pubblica github.com/Z-Anatomy/Models-of-human-anatomy/issues/26, è stata autorizzata la distribuzione di TALITHA su App Store e Google Play, comprese le misure tecniche degli store, a condizione che codice e modelli modificati siano pubblici con licenza CC BY-SA 4.0, attribuzione completa e nessuna restrizione. L'autorizzazione non comprende BodyParts3D né materiale di terzi.
+• Human Reference Atlas, HuBMAP e Visible Human Project. Geometrie adattate, attribuzione CC BY 4.0 riportata nei crediti. Completare controllo delle versioni dei singoli file, delle trasformazioni e delle differenze fra soggetti.
+• Tavole OpenStax (CC BY-NC-SA 4.0) rimosse dalla versione 25. Restano solo citazioni e collegamenti bibliografici ai capitoli.
+• Versione 28. Da Z-Anatomy (file Startup.blend, archivio Z-Anatomy.zip) sono stati aggiunti muscoli mancanti, tendini, legamenti, capsule, borse, guaine, fasce, omenti, pleura, dura madre, vie del midollo, nuclei, cartilagini laringee, faringe, ghiandole salivari, vie lacrimali, unghie, segmenti epatici e bronchiali, aree di origine e inserzione, reperi ossei e gerarchia. Geometrie ridotte e ricolorate, CC BY-SA 4.0. Prova di acquisizione in PROVA-LICENZA-Z-ANATOMY.txt.
+• Versione 28, componenti non commerciali. Il documento di licenza di Z-Anatomy elenca tra i modelli di riferimento «Anatomy of the Inner Ear» (CC BY-NC-SA 4.0) e «Kidney» (CC BY-NC 4.0). Per prudenza reni, pelvi renale, coclea, vestibolo e ossicini derivati da Z-Anatomy sono stati rimossi dai file dell'app e sostituiti da geometria originale (strumenti-dati/propri.py). Per «Brainder» e «White matter» il documento non riporta una licenza: chiarire con gli autori quali parti dell'encefalo ne derivano.
+• Funzioni di esplorazione, testi dei muscoli e percorsi della versione 28 sono originali. Sono stati consultati documenti pubblici di altri atlanti solo per confrontare le funzioni. Nessun modello, testo, grafica o marchio di terzi è stato copiato.
+• Versione 26. Orecchio, occhio, encefalo in sezione, rene e nefrone, neurone, fegato in sezione, pancreas, muscolo e sarcomero sono geometrie originali generate dal codice (orecchio.js, occhio.js, nervoso.js, rene.js, ghiandole.js, modella.js). Non derivano da Z-Anatomy né da altri modelli. Proporzioni didattiche, revisione clinica aperta.
+• Versione 27. Anche cuore, mammella, laringe e gola, tiroide, pelvi femminile e maschile, vescica, surrene, milza e linfonodo, ginocchio, tessuto connettivo e patologia generale sono geometrie originali (torace.js, bacino.js, generale.js). Le strutture aggiunte al corpo dell’atlante (integrazioni.js) sono originali e posizionate in modo stimato sui modelli esistenti. Testi clinici originali in clinica.js, senza dosaggi, da sottoporre a revisione professionale.
+• Ricostruzioni procedurali originali e codice in sorgente.txt, CC BY-SA 4.0. Modelli illustrativi con scale e movimenti accentuati. Il confronto tra asset non implica registrazione anatomica.
+
+Metabolismo e adiposità
+• Le geometrie del corpo e degli organi provengono dall’atlante già incluso. Profili parametrici, sottocute e omento sono esempi grafici originali, senza correlazione con IMC o misure individuali.
+• Scene del glucosio e dell’insulina create per questo progetto. Le fonti nei moduli descrivono i meccanismi. Le traiettorie e le quantità non sono dati sperimentali.
+
+Complicanze diabetiche
+• Retina, barriera glomerulare e piccole fibre cutanee sono modelli procedurali originali. Fonti e limiti nelle rispettive schede. Le scene hanno dimensioni e tempi illustrativi, senza calibrazione né validazione clinica indipendente. Non sono fondi oculari fotografici, preparati istologici o ricostruzioni di pazienti.
+
+Imaging
+• TC TotalSegmentator, RM AMOS22 e relative segmentazioni, CC BY 4.0. Attribuzione, limiti e trasformazioni in FONTI-VOLUMI.md.
+• Template MNI ICBM 152 T1, conservare la licenza in MNI.txt.
+• RX torace, CC0, provenienza in FONTI-RX.md.
+• Reperti microscopici ed endoscopici in reperti/. Autore e licenza per immagine nella scheda e nella tabella di reperti.js in sorgente.txt.
+• Confronto locale NIfTI-1. Nessuna serie basale e post-MDC appaiata fornita. File scelti dal lettore, elaborati in memoria. Sform, dimensioni e orientamento compatibili non dimostrano l’effettivo allineamento. Solo dati anonimi autorizzati.
+
+Dipendenze da controllare prima degli store
+• Three.js e fflate, licenze MIT. Icone Lucide, ISC con singoli contributi sotto MIT. Conservare attribuzioni e avvisi delle versioni incluse. Ricontrollare le condizioni di distribuzione di tutti gli asset.
+• Preferiti, note e progressi sono locali. Non inserire dati di pazienti. Servono revisione privacy, revisione professionale dei contenuti, test su iPad e Android e audit completo dei diritti per la distribuzione commerciale.
+
+Avvisi delle dipendenze
+
+three
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+fflate
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

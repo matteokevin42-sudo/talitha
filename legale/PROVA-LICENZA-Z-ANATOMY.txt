@@ -1,0 +1,16 @@
+PROVA DI ACQUISIZIONE · Z-Anatomy, modello umano
+
+Data di acquisizione: 28 dicembre 2026
+Archivio: https://github.com/Z-Anatomy/Models-of-human-anatomy
+Commit: 4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97 (16 dicembre 2026)
+File: Z-Anatomy.zip, 86 734 957 byte
+SHA-256: e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736
+Contenuto usato: Z-Anatomy/Startup.blend (data interna 2 maggio 2023), TA2.csv
+
+License.txt dell'archivio rimanda al documento Z-LICENSE:
+https://docs.google.com/document/d/1peWW_7IiVgTTAwcI_auv38YSJ6qGWRuTMxzzhkRpXIk
+Consultato il 28 dicembre 2026. Indica CC BY-SA 4.0 per quanto condiviso prima del 2027 e CC BY-NC-SA 4.0 per quanto condiviso dal 2027.
+Lo stesso documento chiede di condividere il modello modificato e il codice dell'app che lo integra. TALITHA li distribuisce con sorgente.txt e con i file del modello.
+
+Da fare a cura del titolare: conservare una copia dell'archivio e una stampa PDF del documento Z-LICENSE con data visibile, entro il 31 dicembre 2026.
+Questo promemoria non è un parere legale.
