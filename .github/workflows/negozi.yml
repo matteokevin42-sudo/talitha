@@ -35,7 +35,7 @@ jobs:
         with: { name: talitha-google-play, path: android/app/build/outputs/bundle/release/app-release.aab, retention-days: 1 }
   app-store:
     if: inputs.negozio == 'app-store'
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     env:
       TEAM: ${{ secrets.APPLE_TEAM_ID }}
       KEY_ID: ${{ secrets.APPLE_KEY_ID }}

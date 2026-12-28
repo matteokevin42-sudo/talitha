@@ -130,7 +130,7 @@ export function strumenti(X){
   toast('Carico origine e inserzione…');let d;try{d=(await caricaIns()).filter(x=>x.mus.some(m=>ids.includes(m)))}catch{return toast('Caricamento non riuscito')}
   if(!d.length)return toast('Per questo muscolo l’area in 3D non è disponibile. Leggi la scheda.',3500)
   const ossa=[...new Set(d.flatMap(x=>x.ossa))].filter(x=>get(x))
-  await X.gruppo([...ids,...ossa],'Origine e inserzione',[],ids,{fuoco:ids,dir:dietro(ids)?[0,0,-1]:[0,0,1]})
+  await X.gruppo([...ids,...ossa],'Origine e inserzione',[],ids,{fuoco:ids,zoom:1.6,dir:dietro(ids)?[0,0,-1]:[0,0,1]})
   spegniIns();gruppoIns=new T.Group();d.forEach(x=>gruppoIns.add(meshIns(x)));scene.add(gruppoIns);insAttive=d;refresh();leggenda(ossa)
  }
  const dietro=ids=>/triceps|gastroc|Soleus|Glute|spinatus|Teres|trapezius|Latissimus|Rhomboid|Semi|biceps femoris|extensor (carpi|digit|poll|ind)|Anconeus|Supinator|Longissimus|Iliocost|Spinalis|Splenius|Levator scap|Popliteus|posterior|Plantaris|Piriformis|scapular spinal/i.test(ids[0])
