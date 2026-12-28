@@ -14,7 +14,7 @@ const dato=async f=>{const r=await fetch(f+'?v=8');if(!r.ok)throw Error(f);retur
 export function strumenti(X){
  const {S,main,canvas,html,panel,put,add,toast,name,get,parts,scene,cam,controls,renderer,render,refresh,fly,load,scarica}=X
  const nascosti=new Set(),sfumati=new Set(),tolti=new Set(),colori=new Map();let etichette=[],resto=false
- let gesto='sel',tinta=TINTE[0][1],storia=[],futuro=[],gruppoIns=null,insDati=null,mappa=false,insAttive=[],pin=null,dove=null,tour=null
+ let gesto='sel',tinta=TINTE[0][1],storia=[],futuro=[],gruppoIns=null,insDati=null,mappa=false,insAttive=[],pin=null,dove=null,tour=null,segni=[]
  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
  const livello=el('div');livello.id='mie';main.append(livello)
  const barra=el('div','bar');barra.id='annulla';barra.hidden=true;main.append(barra)
@@ -69,17 +69,22 @@ export function strumenti(X){
  function etichetteCrea(){
   livello.replaceChildren();main.classList.toggle('conReperi',!!pin)
   for(const e of etichette){const b=html(e.t,()=>{panel(e.t);put('<p></p>');S.querySelector('p').textContent=e.d||name(e.id);add('Modifica',()=>scriviEtichetta(e.id,null,e));add('Vai alla struttura',()=>X.focusOn(e.id));X.icone()},'mia');b._p=new T.Vector3(...e.p);b._id=e.id;livello.append(b)}
+  for(const q of segni){const b=el('div','segno',q.t);b._p=q.p;b._id='';livello.append(b)}
   if(pin)pin.punti.forEach((q,i)=>{const b=html('',()=>scegliRepero(i),'repero'+(i===pin.i?' vivo':''));b._p=q.p;b._id=pin.osso;b._r=true;b.setAttribute('aria-label',pin.muto?'Repero '+(i+1):q.t);const s=el('span','',i===pin.i&&!pin.muto?q.t:'');b.append(s);b.hidden=true;livello.append(b)})
   render()
  }
  function disegna(w,h,muove){
   if(!livello.children.length)return
-  const v=new T.Vector3()
+  const v=new T.Vector3(),posti=[]
   for(const b of livello.children){
    const o=X.objs()[b._id];v.copy(b._p).project(cam)
    let su=v.z<1&&(!o||o.visible)
    if(su&&b._r&&o&&!muove){raggio.setFromCamera({x:v.x,y:v.y},cam);const q=raggio.intersectObject(o,false)[0];su=!q||q.distance>cam.position.distanceTo(b._p)-.006}
    b.hidden=!su;if(su)b.style.transform='translate('+((v.x+1)*w/2).toFixed(1)+'px,'+((1-v.y)*h/2).toFixed(1)+'px)'
+   if(su&&b.className.startsWith('segno')){ // l’etichetta resta nello schermo e non copre le altre
+    const x=(v.x+1)*w/2,y=(1-v.y)*h/2,L=b._w||=b.offsetWidth,sin=x+14+L>w-4&&x-14-L>4,x0=sin?x-14-L:x+14;let g=0;for(const q of posti)if(x0<q[1]&&x0+L>q[0]&&Math.abs(y+g-q[2])<30)g=q[2]+31-y;posti.push([x0,x0+L,y+g]);posti.sort((a,b)=>a[2]-b[2])
+    b.classList.toggle('sin',sin);b.style.setProperty('--g',g.toFixed(0)+'px');b.style.transform='translate('+(sin?x-28-L:x).toFixed(1)+'px,'+(y+g).toFixed(1)+'px)'
+   }
   }
  }
  // ---------- azioni sulla selezione, nella scheda della struttura
@@ -100,7 +105,7 @@ export function strumenti(X){
    r.append(html(insAttive.length&&!mappa?'Chiudi origine e inserzione':'Origine e inserzione in 3D',()=>insAttive.length&&!mappa?(spegniIns(),refresh(),X.scheda()):mostraIns(ids),'on'))
    const nv=m.nervo&&X.all().filter(x=>['Nervoso','Scheletro'].includes(x.g)&&m.nervo.test(x.id)&&(x.id.slice(-2)===a.id.slice(-2)||!/\.[lr]$/.test(x.id)))
    if(nv?.length)r.append(html('Muscolo e nervo',()=>X.gruppo([...ids,...nv.map(x=>x.id)],'Muscolo e nervo',nv.map(x=>[x.id,'f0cf4a'])),''))
-   S.append(el('small','','Testo didattico originale. Varianti individuali possibili. Revisione anatomica indipendente ancora aperta.'))}
+   S.append(el('small','','Testo di studio scritto con l’aiuto dell’intelligenza artificiale, senza revisione professionale. Sono possibili varianti individuali.'))}
   if(a.g==='Scheletro')reperiDi(a.id)
  }
  function pronuncia(a){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(a.it.replace(/ · (sx|dx)$/,'').replace(/\((.*?)\)/g,'')+(a.la&&a.la!==a.it?'. '+a.la.replace(/\((.*?)\)/g,''):''));u.lang='it-IT';u.rate=.88;speechSynthesis.speak(u)}catch{toast('Voce non disponibile su questo dispositivo')}}
@@ -306,5 +311,7 @@ export function strumenti(X){
   else if(k==='delete'||k==='backspace'){const s=X.scelti();if(s.length){fai(()=>s.forEach(x=>nascosti.add(x)));X.libera()}}
   else if(k==='escape'){if(gesto!=='sel')imposta('sel');else X.chiudi()}
  })
- return {via,velo,colori,tocca,azioni,azzera,disegna,apri,imposta,albero,dissezione,percorsi,mappaIns,colpoIns,scatto,applica:a=>{if(a){storia=[];futuro=[];applica(a)}},get gesto(){return gesto},get mappa(){return mappa},mostra(ids){for(const x of ids){nascosti.delete(x);tolti.delete(x)}},fineVista(){if(pin){pin=null;etichetteCrea()}if(insAttive.length&&!mappa)spegniIns()},spegniResto(){resto=false},get insVive(){return insAttive.length>0}}
+ async function areaCasuale(k){let d;try{d=await caricaIns()}catch{toast('Caricamento non riuscito');return null}const buone=d.map((x,i)=>[x,i]).filter(([x])=>x.ossa.some(o=>get(o))&&x.mus.some(m=>get(m)?.g==='Muscoli'&&schedaMuscolo(m))&&!x.mus[0].endsWith('.l'));const [x,i]=k!=null&&d[+k]?[d[+k],+k]:buone[Math.floor(Math.random()*buone.length)],mus=x.mus.filter(m=>get(m)?.g==='Muscoli')
+  return {k:String(i),tipo:x.tipo,mus,altri:buone.flatMap(([q])=>q.mus).filter(m=>get(m)?.g==='Muscoli'),mostra:async()=>{await X.load?.('Muscoli');const ossa=x.ossa.filter(o=>get(o)),lato=mus[0].slice(-2),vic=X.all().filter(a=>a.g==='Scheletro'&&(a.id.endsWith(lato)||!/\.[lr]$/.test(a.id))&&!ossa.includes(a.id)).map(a=>a.id);const o=meshIns(x);o.geometry.computeBoundingBox();const c0=o.geometry.boundingBox.getCenter(new T.Vector3());await X.gruppo([...ossa,...vic],'Aree sull’osso',[],vic,{fuoco:ossa,velo:.3,muto:true});spegniIns();o.material.emissiveIntensity=1;gruppoIns=new T.Group();gruppoIns.add(o);const vela=new T.Mesh(o.geometry,new T.MeshBasicMaterial({color:o.material.color,transparent:true,opacity:.5,depthTest:false,depthWrite:false,side:T.DoubleSide}));vela.userData.ghost=true;vela.renderOrder=9;gruppoIns.add(vela);scene.add(gruppoIns);insAttive=[x];refresh();const n=new T.Vector3(),q=o.geometry.attributes.normal;for(let j=0;j<q.count;j++)n.add(new T.Vector3().fromBufferAttribute(q,j));n.y*=.3;const b=o.geometry.boundingBox.getSize(new T.Vector3());fly(c0,Math.max(.34,b.length()*3.4),n.lengthSq()>1e-6?n.normalize():new T.Vector3(0,0,1))}}}
+ return {areaCasuale,scegliOsso,segna(l){segni=l||[];etichetteCrea()},via,velo,colori,tocca,azioni,azzera,disegna,apri,imposta,albero,dissezione,percorsi,mappaIns,colpoIns,scatto,applica:a=>{if(a){storia=[];futuro=[];applica(a)}},get gesto(){return gesto},get mappa(){return mappa},mostra(ids){for(const x of ids){nascosti.delete(x);tolti.delete(x)}},fineVista(){if(segni.length){segni=[];etichetteCrea()}if(pin){pin=null;etichetteCrea()}if(insAttive.length&&!mappa)spegniIns()},spegniResto(){resto=false},get insVive(){return insAttive.length>0}}
 }

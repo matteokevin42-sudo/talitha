@@ -42,7 +42,7 @@ export function portal({actions,restore,resize,icons,reset}){
  body[data-tone=iris] :is(#campus .hero,main:not(#anatomySlot main),#work .view){background:radial-gradient(ellipse at center,#383651,#121221)}
  @media(max-width:540px){#campus .envs{grid-template-columns:1fr}}
  @media(max-width:540px){#campus .grid button{padding:14px}#campus .grid b{font-size:15px}#campus .head{gap:5px}#campus .head b{font-size:12px;gap:6px}#campus .head button{padding:8px}#campus .launch{padding:10px;font-size:14px}#campus .hero{padding:20px 14px}#campus .grid{gap:9px}}
- </style><article><div class="head"><b><i data-lucide="orbit"></i> TALITHA</b><button title="Preferiti" aria-label="Preferiti"><i data-lucide="star"></i></button><button title="Cambia tema" aria-label="Cambia tema"><i data-lucide="palette"></i></button></div>
+ </style><article><div class="head"><b><svg class="marchio" viewBox="190 120 644 700" width="22" height="22" fill="none" stroke="currentColor" style="stroke-width:60" stroke-linecap="round" aria-hidden="true"><path d="M322 318c120 0 190-28 190-28s70 28 190 28M372 430c86 6 140 34 140 34s54-28 140-34M400 536c70 8 112 34 112 34s42-26 112-34M428 640c50 8 84 30 84 30s34-22 84-30"/><circle cx="512" cy="186" r="50" fill="currentColor" stroke="none"/></svg> TALITHA</b><button title="Preferiti" aria-label="Preferiti"><i data-lucide="star"></i></button><button title="Cambia tema" aria-label="Cambia tema"><i data-lucide="palette"></i></button></div>
  <div class="hero"><div class="copy"><small>MEDICAL EDUCATION</small><h1>Atlante anatomico 3D</h1><button class="launch">Apri atlante <i data-lucide="arrow-right"></i></button></div><div id="anatomySlot"></div></div>
  <section hidden><h2>Preferiti</h2><div class="grid"></div></section><h2>Ambienti</h2><div class="grid envs"></div><p style="margin-top:22px"><span>Uso didattico · Simulazioni illustrative · Preferiti salvati su questo dispositivo</span></p></article>`
  const [fav,theme,launch]=home.querySelectorAll('button'),[items,grid]=home.querySelectorAll('.grid'),box=home.querySelector('section'),slot=home.querySelector('#anatomySlot')
@@ -50,7 +50,7 @@ export function portal({actions,restore,resize,icons,reset}){
  theme.onclick=()=>document.body.dataset.tone=localStorage.atlasTone=document.body.dataset.tone==='iris'?'sea':'iris'
  function exit(fn){head.after(main);home.hidden=true;document.body.classList.remove('landing');resize();fn()}
  launch.onclick=()=>exit(actions.atlas)
- for(let [k,{titolo,icona,sotto}] of Object.entries(ambienti)){let b=document.createElement('button'),attesa=Object.values(sezioni).filter(s=>s.ambiente===k&&s.stato!=='pronta').map(s=>s.titolo);b.innerHTML='<i data-lucide="'+icona+'"></i><b>'+titolo+'</b><span>'+sotto+'</span>'+(attesa.length?'<em>'+ETICHETTA+' · '+attesa.join(', ')+'</em>':'');b.onclick=()=>exit(actions[k]);grid.append(b)}
+ for(let [k,{titolo,icona,sotto}] of Object.entries(ambienti)){let b=document.createElement('button');b.innerHTML='<i data-lucide="'+icona+'"></i><b>'+titolo+'</b><span>'+sotto+'</span>';b.onclick=()=>exit(actions[k]);grid.append(b)}
  function list(){items.replaceChildren();let all=saved();if(!all.length)items.textContent='Usa ☆ in una scheda o nel laboratorio per salvarla.'
  for(let x of all){let b=document.createElement('button');b.textContent=x.title;b.onclick=()=>exit(()=>restore(x));items.append(b)}}
  fav.onclick=()=>{box.hidden=!box.hidden;list();if(!box.hidden)box.scrollIntoView({block:'nearest'})}

@@ -33,6 +33,11 @@ Dipendenze da controllare prima degli store
 
 Avvisi delle dipendenze
 
+Capacitor e plugin App, Filesystem, Share, Splash Screen
+Licenza MIT. Copyright 2017-present Drifty Co.
+Uso: contenitore delle app Android e iOS.
+Il testo della licenza MIT è riportato sotto, nella voce three.js.
+
 three
 The MIT License
 

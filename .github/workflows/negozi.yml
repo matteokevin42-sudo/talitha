@@ -1,0 +1,57 @@
+name: Versioni per i negozi
+# Si avvia a mano, dopo aver inserito le chiavi in Settings > Secrets and variables > Actions. Istruzioni in negozi/GUIDA.md
+on:
+  workflow_dispatch:
+    inputs:
+      negozio:
+        description: Per quale negozio
+        type: choice
+        options: [google-play, app-store]
+permissions:
+  contents: read
+jobs:
+  google-play:
+    if: inputs.negozio == 'google-play'
+    runs-on: ubuntu-latest
+    env:
+      CHIAVE_BASE64: ${{ secrets.ANDROID_CHIAVE_BASE64 }}
+      CHIAVE_PASSWORD: ${{ secrets.ANDROID_CHIAVE_PASSWORD }}
+      CHIAVE_ALIAS: talitha
+    steps:
+      - run: test -n "$CHIAVE_BASE64" && test -n "$CHIAVE_PASSWORD" || { echo "Mancano le chiavi ANDROID_CHIAVE_BASE64 e ANDROID_CHIAVE_PASSWORD"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npm run app
+      - name: Compila e firma
+        run: |
+          echo "$CHIAVE_BASE64" | base64 -d > "$RUNNER_TEMP/talitha.jks"
+          export CHIAVE_FILE="$RUNNER_TEMP/talitha.jks" NUMERO_BUILD=$((100 + GITHUB_RUN_NUMBER))
+          cd android && chmod +x gradlew && ./gradlew --no-daemon bundleRelease
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab
+      - uses: actions/upload-artifact@v4
+        with: { name: talitha-google-play, path: android/app/build/outputs/bundle/release/app-release.aab, retention-days: 1 }
+  app-store:
+    if: inputs.negozio == 'app-store'
+    runs-on: macos-latest
+    env:
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+      ISSUER: ${{ secrets.APPLE_ISSUER_ID }}
+      KEY_P8: ${{ secrets.APPLE_KEY_P8 }}
+    steps:
+      - run: test -n "$TEAM" && test -n "$KEY_ID" && test -n "$ISSUER" && test -n "$KEY_P8" || { echo "Mancano le chiavi Apple"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm run app
+      - name: Compila, firma e invia ad App Store Connect
+        run: |
+          set -o pipefail
+          P8="$RUNNER_TEMP/AuthKey.p8"; printf '%s' "$KEY_P8" > "$P8"
+          AUT=(-allowProvisioningUpdates -authenticationKeyPath "$P8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          sed -i '' "s/TEAM_ID/$TEAM/" negozi/ExportOptions.plist
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/TALITHA.xcarchive" DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_IDENTITY="Apple Development" CURRENT_PROJECT_VERSION=$((100 + GITHUB_RUN_NUMBER)) "${AUT[@]}" archive | tail -40
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/TALITHA.xcarchive" -exportOptionsPlist negozi/ExportOptions.plist -exportPath "$RUNNER_TEMP/esporta" "${AUT[@]}" | tail -40

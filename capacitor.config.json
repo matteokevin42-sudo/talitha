@@ -1,0 +1,12 @@
+{
+  "appId": "app.talitha.medicaleducation",
+  "appName": "TALITHA",
+  "webDir": "dist",
+  "backgroundColor": "#080e17",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "ios": { "contentInset": "never", "webContentsDebuggingEnabled": false },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 1200, "backgroundColor": "#080e17", "showSpinner": false },
+    "SystemBars": { "style": "DARK", "insetsHandling": "css" }
+  }
+}

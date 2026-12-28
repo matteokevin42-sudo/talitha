@@ -1,13 +1,22 @@
-# TALITHA – Medical Education · v28
+# TALITHA – Medical Education · v29
 
 - `src/` codice, `src/sezioni.js` apre o blocca le sezioni (stato: pronta / prossimamente)
 - `risorse/` modelli 3D, volumi e immagini
 - `legale/` licenze e registro delle fonti
 - `dist/` app compilata: è la cartella da pubblicare
 
-Compilazione: `npm install`, poi `npm run build`.
+- `android/`, `ios/` contenitori delle app (Capacitor), `icona/` marchio, `negozi/` testi e guida alla pubblicazione, `prove/` avvio nei telefoni simulati
+
+Compilazione: `npm install`, poi `npm run build`. Per le app: `npm run app` (Node 24 o successivo).
 Per provarla sul computer serve un piccolo server: `npx serve dist` (aprire index.html con doppio clic non basta).
 Licenza del codice: CC BY-SA 4.0. Uso didattico, senza validazione clinica.
+
+## Versione 29
+- Tutte le 119 patologie mostrano l’alterazione in 3D sul corpo, con confronto con il normale.
+- Esercizi sul corpo in 3D: riconoscimento, muscoli, aree sull’osso, patologie, con ripasso degli errori.
+- App Android e iOS, senza registrazione, pubblicità o tracciamento. Informativa in `legale/privacy.html`.
+- Avviso iniziale, segnalazione degli errori, sezioni vuote nascoste, nuova icona.
+- Nomi tradotti o corretti in `src/nomi.js`. Tre vasi senza nome nel modello di origine non vengono mostrati.
 
 ## Versione 28
 - Muscoli completi con tendini (480 parti, prima 351), 368 legamenti e capsule, borse, guaine, fasce, pleura, omenti, dura madre, vie e nuclei del midollo, segmenti epatici e bronchiali, vie lacrimali, unghie.

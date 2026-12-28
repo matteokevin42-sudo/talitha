@@ -248,7 +248,7 @@ export function showLab(key,software,focus,initial=0,pair='',photos,saved,bodyFo
  if(!template)linked=pairedStudy({k,grid,actions,software,el,button,signal:abort.signal,size,zscale,paint,locate:v=>{stopCine();clearRuler();pos=v;planes.forEach(p=>p.lens.reset())},activate:v=>{stopCine();locked=v;clearRuler();measureBtn.disabled=v;planes.forEach(p=>p.lens.reset());if(mip)mip.disabled=v;cine.disabled=pace.disabled=range.disabled=v;for(let b of actions.children)if(b.textContent==='Ricentra')b.disabled=v}})
  dispose=()=>{stopCine();abort.abort();linked?.dispose();ro.disconnect()}
  feed.textContent='Apertura del volume…'
- fetch((template?'mni':k)+'.nii.gz',{signal:abort.signal}).then(r=>r.arrayBuffer()).then(b=>{let a=new Uint8Array(b);bytes=a[0]===31?gunzipSync(a):a;if(bytes.length!==352+size.reduce((x,y)=>x*y)*(template?1:2))throw Error();bytes=template?bytes.subarray(352):new Int16Array(bytes.buffer,bytes.byteOffset+352,size.reduce((x,y)=>x*y));paint()}).catch(()=>{feed.textContent='Volume non disponibile. Verifica la connessione e riapri la scheda.'})
+ fetch((template?'mni':k)+'.vol',{signal:abort.signal}).then(r=>r.arrayBuffer()).then(b=>{let a=new Uint8Array(b);bytes=a[0]===31?gunzipSync(a):a;if(bytes.length!==352+size.reduce((x,y)=>x*y)*(template?1:2))throw Error();bytes=template?bytes.subarray(352):new Int16Array(bytes.buffer,bytes.byteOffset+352,size.reduce((x,y)=>x*y));paint()}).catch(()=>{feed.textContent='Volume non disponibile. Verifica la connessione e riapri la scheda.'})
  return
  }
  if(gut){lower=el(view,'div','','tag');lower.style.top='50%'}

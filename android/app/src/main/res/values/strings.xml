@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TALITHA</string>
+    <string name="title_activity_main">TALITHA</string>
+    <string name="package_name">app.talitha.medicaleducation</string>
+    <string name="custom_url_scheme">app.talitha.medicaleducation</string>
+</resources>

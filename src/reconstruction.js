@@ -98,7 +98,7 @@ export function pairedStudy({k,grid,actions,software,el,button,signal,size,zscal
  let retryButton=button(commands,'Ripassa gli errori',()=>start(true))
  retryButton.hidden=!JSON.parse(localStorage.imageScores||'{}')[k]?.errors?.length
  let cancel=button(panel,'Esci dalla prova',end);cancel.hidden=true;commands.hidden=true
- fetch(k+'.labels.gz',{signal}).then(r=>r.arrayBuffer()).then(raw=>{
+ fetch(k+'.lab',{signal}).then(r=>r.arrayBuffer()).then(raw=>{
   if(closed)return
   let a=new Uint8Array(raw)
   if(a[0]===31)a=gunzipSync(a)
