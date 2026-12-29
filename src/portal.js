@@ -26,6 +26,6 @@ export function portal({azioni,riempi,resize,icons,reset,posa}){
  const casa=(cima)=>{if(cima)home.dataset.y=0;reset();entra()}
  logo.title='Home';logo.tabIndex=0;logo.setAttribute('role','button');logo.setAttribute('aria-label','Home')
  logo.onclick=()=>casa();logo.onkeydown=e=>{if(['Enter',' '].includes(e.key))logo.click()}
- entra()
+ entra();document.querySelector('#avvio')?.remove()
  return {esci,casa,aggiorna,attiva,eroeVisibile:()=>attiva()&&home.scrollTop<home.querySelector('.hero').offsetHeight-80}
 }

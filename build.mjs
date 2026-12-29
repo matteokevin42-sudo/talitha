@@ -1,7 +1,7 @@
 import {build} from 'esbuild'
 import fs from 'node:fs'
 import path from 'node:path'
-const V='30.1',out='dist'
+const V='30.2',out='dist'
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out)
 await build({entryPoints:['src/main.js'],bundle:true,minify:true,format:'esm',outfile:out+'/app.js'})
 fs.cpSync('risorse',out,{recursive:true})
