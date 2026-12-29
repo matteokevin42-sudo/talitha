@@ -1,0 +1,46 @@
+﻿import json,glob,re,numpy as np,os
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
+os.chdir('/tmp')
+out='/workspace/sites/atlas/dist/'
+tr={}
+for l in open('TA2.csv'):
+ a=l.strip().strip('"').split(';')
+ if len(a)>6:tr[a[1].lower()]=(a[6],a[2])
+D={};B={}
+def add(x,g,v,ix):
+ u,ids=np.unique(ix,return_inverse=True)
+ v=v[u];ids=ids.astype('<u2')
+ z=re.sub(r'\.[rl]$','',x);it,la=tr.get(z.lower(),(z,''))
+ it={'Caecum':'Cieco','Vermiform appendix':'Appendice vermiforme','Gallbladder':'Colecisti','Spleen':'Milza','Oesophagus':'Esofago','Urinary bladder':'Vescica','Left atrium':'Atrio sinistro','Right atrium':'Atrio destro'}.get(z,it or z)
+ D.setdefault(g,[]).append([x,it+(' · dx' if x.endswith('.r') else ' · sx' if x.endswith('.l') else ''),la,len(v),ids.size])
+ B.setdefault(g,bytearray()).extend(v.tobytes()+ids.tobytes())
+for f in sorted(glob.glob('meta[0-9]*')):
+ for line in open(f):
+  x,ms,n,t,p,lo,hi=json.loads(line);m=(ms or [''])[0]
+  if n>65535 or min(lo)<-.6 or hi[2]>1.8:continue
+  if x in ['Jejunum','Duodenum','Vermiform appendix','Stomach','Liver','Gallbladder','Pancreas','Oesophagus','Esophagus'] or x.endswith(' colon'):g='Digerente'
+  elif re.match('(Left|Right) (atrium|ventricle)$',x) or 'valve' in x.lower() and 'valve of' not in x.lower():g='Cuore'
+  elif m.startswith('Lung') or m=='Bronchi':g='Respiratorio'
+  elif m.startswith('Bone') or m=='Teeth' or x.startswith('Costal cartilage'):g='Scheletro'
+  elif m.startswith('Skin'):g='Cute'
+  elif 'muscle' in x.lower() or x.startswith('Diaphragm'):g='Muscoli'
+  elif m in ['Artery','Pulmonary artery']:g='Arterie'
+  elif m in ['Vein','Pulmonary vein']:g='Vene'
+  elif m.startswith('Lymph'):g='Linfatico'
+  elif m.startswith('Nerve') or m in ['Brain','Cerebellum','Frontal lobe','Temporal lobe','Occipital lobe','Parietal lobe']:g='Nervoso'
+  elif m=='Organ' or x.startswith(('Ureter','Thyroid gland','Spleen','Prostate','Testis','Adrenal gland')):g='Visceri'
+  else:continue
+  v=np.fromfile(p,'<i2',count=n*3).reshape(-1,3);ix=np.fromfile(p,'<u2',offset=n*6).reshape(-1,3)
+  if x=='Jejunum':
+   a,b=ix.flatten(),np.roll(ix,1,1).flatten();dist=dijkstra(csr_matrix((np.ones(len(a)),(a,b)),shape=(n,n)),directed=False,indices=v[:,2].argmax());mask=dist[ix].mean(1)<dist.max()*.4;print('ileum',dist.max(),mask.mean(),v[dist.argmax()])
+   add('Ileum',g,v,ix[~mask]);ix=ix[mask]
+  if x in ['Ascending colon','Descending colon']:
+   mask=v[ix,2].mean(1)<(15400 if x.startswith('A') else 15300)
+   add('Caecum' if x.startswith('A') else 'Sigmoid colon',g,v,ix[mask]);ix=ix[~mask]
+  if x=='Sigmoid colon':x='Rectum'
+  add(x,g,v,ix)
+for g,b in B.items():
+ print(g,len(D[g]),len(b),[i[1] for i in D[g]] if g in ['Cuore','Digerente','Visceri'] else '')
+ open(out+g+'.bin','wb').write(b)
+json.dump(D,open(out+'data.json','w'),ensure_ascii=False)
