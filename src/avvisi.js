@@ -3,7 +3,7 @@ import {Capacitor} from '@capacitor/core'
 import {App} from '@capacitor/app'
 import {Filesystem,Directory} from '@capacitor/filesystem'
 import {Share} from '@capacitor/share'
-export const VERSIONE='30.2'
+export const VERSIONE='31'
 export const SEGNALA='https://github.com/matteokevin42-sudo/talitha/issues'
 export const nativo=()=>Capacitor.isNativePlatform()
 export const NOTA='Scheda di studio. Può contenere errori: verifica sempre sulla fonte collegata.'

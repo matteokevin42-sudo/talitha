@@ -24,6 +24,8 @@ export const strati={
  'Sacco pericardico':{icona:'shield',colore:'f0c9a8',scheda:'heart',pulsante:'Cuore in sezione · 3D',testo:'Sacco fibrosieroso che avvolge il cuore e l’origine dei grandi vasi.'}
 }
 export const testi={
+ 'Grandi labbra':'Pieghe cutanee che delimitano la vulva e proteggono il vestibolo, l’uretra e l’orifizio vaginale.','Piccole labbra':'Pieghe sottili e senza peli ai lati del vestibolo; in alto avvolgono il clitoride.','Ghiandola vestibolare maggiore':'Ghiandola di Bartolini. Secerne muco nel vestibolo vaginale. Se il dotto si ostruisce può formarsi una cisti.',
+ 'Funicolo spermatico':'Insieme di dotto deferente, arteria testicolare, plesso venoso pampiniforme, nervi e linfatici, avvolto da fasce e dal muscolo cremastere.','Scroto':'Sacca di cute e muscolo liscio che contiene i testicoli e li mantiene a una temperatura inferiore a quella del corpo.','Ghiandola bulbouretrale':'Ghiandola di Cowper. Piccola ghiandola sotto la prostata che secerne muco nell’uretra prima dell’eiaculazione.',
  'Ghiandola mammaria':'Insieme di lobi e lobuli che producono il latte. Si trova davanti al muscolo grande pettorale, immersa nel tessuto adiposo.','Dotti galattofori':'Raccolgono il latte dai lobi e si aprono sul capezzolo.','Areola e capezzolo':'Area pigmentata con ghiandole areolari. Sul capezzolo sboccano i dotti galattofori.','Tessuto adiposo mammario':'Circonda i lobi e determina gran parte del volume della mammella.',
  Vagina:'Canale fibromuscolare tra cervice uterina e vestibolo. Si trova dietro vescica e uretra e davanti al retto.','Uretra femminile':'Breve canale che collega la vescica al vestibolo. La brevità favorisce le infezioni ascendenti delle vie urinarie.',Clitoride:'Organo erettile. La maggior parte del corpo e delle radici è interna.',
  Epididimo:'Condotto molto convoluto, dietro al testicolo, in cui gli spermatozoi maturano e si accumulano.','Dotto deferente':'Trasporta gli spermatozoi dall’epididimo al dotto eiaculatore, passando nel canale inguinale.','Vescichetta seminale':'Produce una parte rilevante del liquido seminale.','Uretra maschile':'Attraversa prostata, pavimento pelvico e corpo spongioso. Trasporta urina e liquido seminale.','Corpi cavernosi':'Due colonne di tessuto erettile nella parte dorsale del pene.','Corpo spongioso e glande':'Tessuto erettile che circonda l’uretra e termina nel glande.',
@@ -51,5 +53,12 @@ export function integra(part,donna){
   L(N,'Areola e capezzolo',0xa8604c,(o,s)=>{const q=cap(s);o.massa('',0,[q[0],q[1],q[2]+2],[17,17,2.4],{forma:v=>1+.012*sin(40*v.x)});o.massa('',0,[q[0],q[1],q[2]+6],[5.5,5.5,6])})
   M(A,'Vagina',0xd8857c,o=>o.tubo('',0,[[1.5,846,-22],[1,828,-20],[0,800,-9],[0,776,0],[0,758,6]],(t,a)=>11.5*(1-.62*abs(cos(a)))*(1+.02*sin(t*110)),{rif:V(0,0,1),seg:90,lati:30}))
   M(A,'Uretra femminile',0xeac283,o=>o.tubo('',0,[[0,810,4],[0,788,11],[0,762,17]],3));M(A,'Clitoride',0xd96f78,o=>{o.tubo('',0,[[0,790,34],[0,786,38],[0,777,36]],3);for(const s of [-1,1])o.tubo('',0,[[0,790,34],[s*9,784,26],[s*17,776,12]],t=>2.6*(1-.5*t))})
+  L(A,'Grandi labbra',0xd9a291,(o,s)=>o.tubo('',0,[[s*4,798,38],[s*13,778,31],[s*16,758,15],[s*11,749,0],[s*3,748,-9]],t=>1.5+5.2*sin(PI*t)))
+  L(A,'Piccole labbra',0xd3787c,(o,s)=>o.tubo('',0,[[s*1.5,789,36],[s*6,773,25],[s*7.5,759,11],[s*4,753,1],[s*1.5,752,-4]],t=>.7+2.2*sin(PI*t)))
+  L(A,'Ghiandola vestibolare maggiore',0xe2b36c,(o,s)=>{o.massa('',0,[s*12,759,-3],[4,5.5,4]);o.tubo('',0,[[s*11,759,-1],[s*6,758,4]],.8)})
+ }else{
+  L(A,'Funicolo spermatico',0xc9907f,(o,s)=>o.tubo('',0,[[s*38,874,44],[s*26,850,60],[s*21,815,62],[s*21,780,62],[s*21,757,58]],t=>6.2-1.6*abs(t-.5),{lati:20,seg:60}),.3)
+  M(A,'Scroto',0xd7a08c,o=>o.massa('',0,[0,740,57],[37,27,24],{n:44,n2:56,forma:v=>1-.07*Math.exp(-((v.x/.12)**2))+.015*sin(23*v.y)*sin(19*v.x)}),.28)
+  L(A,'Ghiandola bulbouretrale',0xe2b36c,(o,s)=>{o.massa('',0,[s*7,804,-12],[3.6,3.6,3.6]);o.tubo('',0,[[s*6,803,-10],[s*1.5,797,-2]],.7)})
  }
 }

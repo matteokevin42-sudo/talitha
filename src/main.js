@@ -435,7 +435,7 @@ function flowPanel(){
  add('Acino e arteriola polmonare',()=>lesson('copd',0))
  add('Dentro il cuore',heart);add('Valvole in movimento',()=>lesson('valves'))
  add('Schema dei circuiti',()=>lesson('circulation',n>3?2:n))
- put('<details><summary>Come leggere il flusso e fonti</summary><p>Colonna pulsante con eritrociti ingranditi. Percorsi indicativi ricavati da sezioni vascolari. Raccordi, letti capillari e tratti distali sono schematici. La frequenza regola il ciclo, il volume modula lo scorrimento. Colori e velocità sono illustrativi. La simulazione non calcola la dinamica dei fluidi. La gittata è calcolata sui parametri scelti. La velocità locale non è quantitativa.</p>'+flowSources.map(([t,u])=>'<p><a target="_blank" rel="noopener" href="'+u+'">'+t+'</a></p>').join('')+'<small>Fonti consultate il 20 dicembre 2026. Ricostruzione didattica da validare.</small></details>')
+ put('<details><summary>Come leggere il flusso e fonti</summary><p>Colonna pulsante con eritrociti ingranditi. Percorsi indicativi ricavati da sezioni vascolari. Raccordi, letti capillari e tratti distali sono schematici. La frequenza regola il ciclo, il volume modula lo scorrimento. Colori e velocità sono illustrativi. La simulazione non calcola la dinamica dei fluidi. La gittata è calcolata sui parametri scelti. La velocità locale non è quantitativa.</p>'+flowSources.map(([t,u])=>'<p><a target="_blank" rel="noopener" href="'+u+'">'+t+'</a></p>').join('')+'<small>Fonti consultate il 20 dicembre 2026. Ricostruzione didattica.</small></details>')
  add('Disattiva circolazione',()=>{stopFlow();close();refresh();fly(center,3.55);if(!mobile())$('#open').click()})
 }
 function updateTravel(){
@@ -474,7 +474,7 @@ let sense,indice=new Map()
 function indexModel(){
 base.length=5;if(female)base.push('Mammelle')
 all.length=0;regional=female?{...soloFemale}:{}
-for(let g in data){opacity[g]=1;for(let [id,it,la,n,t,nt] of data[g])if(!senzaNome(id)&&(!female||!maleOnly(id)))all.push({id,g,it:nomeIt(id,it),la,n,t,nt})}
+for(let g in data){opacity[g]=1;for(let [id,it,la,n,t,nt] of data[g])if(!senzaNome(id)&&!altroSesso(id))all.push({id,g,it:nomeIt(id,it),la,n,t,nt})}
  Object.assign(regional,archIds(all),Object.fromEntries(Object.entries(ears).filter(([k,a])=>a.every(id=>all.some(x=>x.id===id)))))
  chordIndex(all)
  regional.Ghiandole=['Adenohypophysis','Neurohypophysis','Pineal gland','Thyroid gland','Pancreas'].filter(id=>all.some(a=>a.id===id))
@@ -486,7 +486,7 @@ for(let g in data){opacity[g]=1;for(let [id,it,la,n,t,nt] of data[g])if(!senzaNo
  anatomy=districtsFor(all,regional)
  for(let key of ['Sensi','Ghiandole',...Object.keys(extra)])opacity[key]=1
 }
-function maleOnly(id){return /penis|testicular|scrotal|spermatic|prostatic/i.test(id)}
+function altroSesso(id){return female?/penis|testicular|scrotal|spermatic|prostatic|cremaster|\(male\)/i.test(id):/\(female\)/.test(id)}
 indexModel()
 const get=id=>indice.get(id),name=id=>id==='Rapporti'&&stile?.nome||get(id)?.it||id,render=()=>dirty=true,center=v(0,.84,0)
 cam.position.set(0,.84,3.55);controls.target.copy(center);controls.minDistance=.012;controls.maxDistance=7;controls.addEventListener('change',render);controls.addEventListener('start',()=>anim=null)
@@ -501,14 +501,14 @@ if(g===discs){buildDiscs(scene,objs,get);return}
 if(g==='Sensi'){sense.build(scene,objs,get);return}
 let raw=new Uint8Array(await(await fetch(g+(['Cuore','Digerente'].includes(g)?sex:g==='Nervoso'?'2':female&&['Cute','Visceri'].includes(g)?'F':'')+'.bin'+'?v=8')).arrayBuffer()),buf=raw[0]==31&&raw[1]==139?gunzipSync(raw).buffer:raw.buffer,k=0
 for(let [key,,,count,tri] of data[g]){
-if(senzaNome(key)||female&&maleOnly(key)){k+=6*count+2*tri;continue}
+if(senzaNome(key)||altroSesso(key)){k+=6*count+2*tri;continue}
 let a=get(key)
 
 let {id,n,t}=a,geo=new T.BufferGeometry(),p=new Int16Array(buf,k,n*3),pos=new Float32Array(n*3)
 for(let i=0;i<p.length;i+=3){pos[i]=p[i]/16000;pos[i+1]=p[i+2]/16000;pos[i+2]=-p[i+1]/16000}
 k+=6*n;geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setIndex(new T.BufferAttribute(new Uint16Array(buf,k,t),1));k+=2*t;if(g==='Arterie'||g==='Vene')smoothVessel(geo);geo.computeVertexNormals();geo.computeBoundingBox();let mid=geo.boundingBox.getCenter(v());geo.translate(-mid.x,-mid.y,-mid.z)
 let col=({Liver:'963e36',Gallbladder:'7e9c52',Stomach:'e59583',Pancreas:'dfb370',Jejunum:'eda885',Ileum:'d98974',Spleen:'8f4764'})[id]||(/bronch|Trachea/.test(id)?'e4c4ac':colore(g,id)||groups[g][1])
-if(id==='Bile duct')col='7d9f51';if(id==='Pancreatic duct')col='eac690';if(g==='Cuore')col=id.includes('Valvola')?'ffd6a9':id.includes('papillare')?'b95348':id.includes('atrium')?'a83f4c':'b43532'
+if(id==='Bile duct'||/hepatic duct/.test(id))col='7d9f51';if(id==='Anal canal')col='c9776a';if(id==='Pancreatic duct')col='eac690';if(g==='Cuore')col=id.includes('Valvola')?'ffd6a9':id.includes('papillare')?'b95348':id.includes('atrium')?'a83f4c':'b43532'
 if(g==='Encefalo')col=id.includes('ventricle')?'8bc1dc':/nucleus|Thalamus|Putamen|Hippocampus/.test(id)?'bd826a':'dca795'
 if(g==='Digerente'&&gut.includes(id))col=large.includes(id)?'ca8167':'d99077'
 if(female&&g==='Visceri')col=/Ovary/.test(id)?'e4bd91':/Tube|ostium/.test(id)?'d88579':/bladder/.test(id)?'d19b77':/Ureter/.test(id)?'e6c19a':id==='cervix'?'c97975':col
@@ -673,7 +673,7 @@ function discPanel(id){
   for(let sub of seg.ids)add(name(sub),()=>focusOn(sub))
   add('Tutti i dischi',()=>focusOn(discs))
  }
- put('<p>Ogni disco ha un anello fibroso periferico e un nucleo polposo centrale. Apri la sezione per osservare la parte interna.</p><small>Ricostruzione didattica. Profili stimati dalle vertebre del modello e divisione interna indicativa. Non validata per misure cliniche.</small>')
+ put('<p>Ogni disco ha un anello fibroso periferico e un nucleo polposo centrale. Apri la sezione per osservare la parte interna.</p><small>Ricostruzione didattica. Profili stimati dalle vertebre del modello e divisione interna indicativa. Non adatta a misure cliniche.</small>')
  add('Piano di sezione',slice)
  if(!seg){
   for(const s of new Set(segments.values())){
@@ -822,7 +822,7 @@ if(extra[sel]||g==='Sensi'||sense.layers.has(sel)&&strati[sense.layers.get(sel)]
   add('Orecchio sinistro',()=>focusOn('Orecchio sinistro'))
   put('<p>Il condotto esterno convoglia le onde sonore verso il timpano. Le vibrazioni si trasmettono al martello, all’incudine e alla staffa.</p><a target="_blank" rel="noopener" href="https://www.nidcd.nih.gov/health/how-do-we-hear">NIH · How Do We Hear?</a>')
  }
- put('<p><small>Modello didattico parziale. Posizione e dimensioni approssimative, da validare. </small></p>')
+ put('<p><small>Modello didattico parziale. Posizione e dimensioni approssimative.</small></p>')
  add('Piano di sezione',slice)
  for(let a of members(layer))add(a.it,()=>focusOn(a.id))
  return
@@ -864,7 +864,7 @@ function notes(){panel('Le mie note');add('Scrivi su '+name(sel||'Generale'),()=
 function next(){let options=members(practiceGroup).filter(a=>!/papillare|Valvola|Setto|wall_of|ostium|orifice|_os|cornua|lower_uterine|duct/i.test(a.id));quiz=options[Math.floor(Math.random()*options.length)].id;refresh();toast('Tocca sul modello · '+(fdi(quiz)?'FDI '+fdi(quiz):name(quiz)),120000)}
 function answer(id){let ok=id===quiz;record(quiz,ok);localStorage.tot=+(localStorage.tot||0)+1;localStorage.ok=+(localStorage.ok||0)+Number(ok);let target=quiz;quiz='';tip.hidden=true;if(fdi(target)){pick=target;stack=[];refresh()}panel(ok?'Corretto!':'Hai selezionato '+name(id));put('<p>'+(fdi(target)?'FDI '+fdi(target)+' · ':'')+name(target)+' · '+(text[target]||get(target)?.g||'')+'</p>');add('Mostra '+name(target),()=>fdi(target)?openTooth(target):focusOn(target));add('Prossima domanda',()=>{pick='';stack=[];close();next()});add('Fine quiz',study)}
 Object.assign(text,{'Terminal ileum':'Ultimo segmento dell’ileo, in prossimità della valvola ileocecale. È una sede frequente della malattia di Crohn.','Ileocecal valve':'Tra ileo e cieco, regola il passaggio del contenuto intestinale.','Hepatic flexure':'Curva tra colon ascendente e trasverso, vicino al fegato.','Splenic flexure':'Curva tra colon trasverso e discendente, vicino alla milza.',Encefalo:'Esplora i due emisferi. Apri Interno per la sezione con corteccia, nuclei profondi e ventricoli.',Muscoli:'Isola il muscolo e apri Interno per vedere fascicoli, fibre e sarcomeri.'})
-$('#info').onclick=()=>{panel('Fonti e crediti');put('<p>Atlante didattico sperimentale. Due modelli parziali. Cute, cuore, intestino e selezione degli organi pelvici variano per sesso. Gli altri sistemi sono condivisi. I modelli provengono da soggetti diversi e possono sovrapporsi. Nomi e segmentazioni possono contenere errori. Verifica sui testi del corso prima dell’uso clinico.</p><p>Modelli di riferimento <a target="_blank" href="https://humanatlas.io/3d-reference-library">Human Reference Atlas</a>, HuBMAP e Visible Human Project, NLM, CC BY 4.0. Riduzione, conversione e riposizionamento.</p><p>Modelli adattati da <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank">Z-Anatomy</a>, Gauthier Kervyn e Kousaku Okubo. BodyParts3D, The Database Center for Life Science. Traduzioni italiane di Paola Perin, Daniele Cossellu ed Elisa Vivado. Geometrie ridotte, segmentate e ricolorate. Reni, pelvi renale, orecchio interno e ossicini sono geometrie originali di TALITHA. Modello adattato e codice originale sotto <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><p><a href="crediti.txt" target="_blank">Crediti completi</a> · <a href="registro.txt" target="_blank">Registro delle risorse</a> · <a href="sorgente.txt" target="_blank">Codice</a></p>'+ref)}
+$('#info').onclick=()=>{panel('Fonti e crediti');put('<p>Atlante didattico sperimentale. Due modelli parziali. Cute, cuore, intestino e selezione degli organi pelvici variano per sesso. Gli altri sistemi sono condivisi. I modelli provengono da soggetti diversi e possono sovrapporsi. Nomi e segmentazioni possono contenere errori. Verifica sui testi del corso prima dell’uso clinico.</p><p>Modelli di riferimento <a target="_blank" href="https://humanatlas.io/3d-reference-library">Human Reference Atlas</a>, HuBMAP e Visible Human Project, NLM, CC BY 4.0. Riduzione, conversione e riposizionamento.</p><p>Modelli adattati da <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank">Z-Anatomy</a>, Gauthier Kervyn e Kousaku Okubo. BodyParts3D, The Database Center for Life Science. Traduzioni italiane di Paola Perin, Daniele Cossellu ed Elisa Vivado. Alcune strutture assenti nel modello di origine (tra cui tiroide, muscoli di lingua, palato e perineo, condotti biliari, plessi nervosi) sono ricostruzioni originali di TALITHA, con forme e posizioni indicative. Geometrie ridotte, segmentate e ricolorate. Reni, pelvi renale, orecchio interno e ossicini sono geometrie originali di TALITHA. Modello adattato e codice originale sotto <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><p><a href="crediti.txt" target="_blank">Crediti completi</a> · <a href="registro.txt" target="_blank">Registro delle risorse</a> · <a href="sorgente.txt" target="_blank">Codice</a></p>'+ref)}
 $('#find').onclick=()=>{quiz='';if(mobile()||document.body.dataset.area||vetrina?.attiva())setSection('cerca');search()};$('#open').onclick=()=>{setSection('atlas');close();L.hidden=false;$('#open').hidden=true;render()};$('#atlas').onclick=()=>{setSection('atlas');reset()};$('#pathologies').onclick=pathologiesHub;$('#exercises').onclick=exercisesHub;$('#imaging').onclick=imagingHub;$('#theory').onclick=theoryHub;$('#more').onclick=moreHub
 setupControls()
 const sets={Colon:large.slice(1,-1),'Colon prossimale':large.slice(0,4),'Colon distale':large.slice(5,7),'Intestino tenue':gut.slice(0,4),'Intestino crasso':gut.slice(4)}
@@ -1024,7 +1024,7 @@ if(link){if(!num&&!ok&&S.querySelectorAll('button').length<=4)put('<p>Nessuna sc
 async function illness(i){
 let [title,id,desc,notes,url,ids]=diseases()[i]
 if(members(id).length){await focusOn(id);solo=true;marked=ids||[];condition=title;refresh()}
-panel(title);put('<small>'+(i>=6?'Scheda personale · contenuto non verificato':'Scheda di studio')+'</small>')
+panel(title);put('<small>'+(i>=6?'Scheda personale':'Scheda di studio')+'</small>')
 for(let t of [desc,notes]){let p=document.createElement('p');p.textContent=t;S.append(p)}
 if(i===0){add('Lesioni e complicanze in 3D',()=>lesson('crohn'),'wide accent');put('<p><small>In rosso un esempio di distribuzione discontinua su ileo terminale e colon discendente. Il colore indica le sedi, senza simulare la lesione.</small></p>');add('Confronta le pareti in 3D',()=>lesson('crohn',1,'rcu'));add('Crohn · endoscopia',()=>specimens(3));add('Confronta con la rettocolite',()=>disease())}
 else put('<small>Modello anatomico di riferimento, senza simulazione della lesione.</small>')
@@ -1088,7 +1088,7 @@ async function heart(){stopFlow();
  let tips=['Riceve il sangue dalle vene cave e dal seno coronario.','Tra atrio e ventricolo destri. Si chiude in sistole ventricolare.','Spinge il sangue nel tronco polmonare.','In uscita dal ventricolo destro. Dopo il passaggio nei polmoni il sangue torna al cuore attraverso le vene polmonari.','Riceve il sangue ossigenato dalle vene polmonari.','Tra atrio e ventricolo sinistri. Ha due lembi.','Pompa il sangue nell’aorta. Confronta la sua parete con quella del ventricolo destro.','Tra ventricolo sinistro e aorta. Si chiude quando la pressione aortica supera quella ventricolare.']
  function show(i){
  panel('Dentro il cuore');
- put('<small>Corde tendinee ricostruite a scopo didattico. Ramificazioni e punti di inserzione stimati, da validare. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6033960/" target="_blank" rel="noopener">Pozzoli et al., 2018</a></small>')
+ put('<small>Corde tendinee ricostruite a scopo didattico. Ramificazioni e punti di inserzione stimati. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6033960/" target="_blank" rel="noopener">Pozzoli et al., 2018</a></small>')
  add('Cuore in sezione e conduzione · 3D',()=>lesson('heart'),'wide accent');add('Setto interventricolare',()=>focusOn('Setto interventricolare'))
  add('Valvole, corde e papillari in 3D',()=>lesson('valves',({1:1,3:3,5:0,7:2})[i]||0),'wide accent');add('Torrente circolatorio',()=>startFlow());add('Valvole e ciclo cardiaco',()=>lesson('cycle'))
  lab=i>=0?[path[i]]:i===-1?path.filter((_,k)=>k%2):i===-2?path.filter((_,k)=>!(k%2)):members('Cuore').map(a=>a.id).filter(id=>id.startsWith('Muscolo')||id.startsWith('Corde')||/Valvola (mitrale|tricuspide)/.test(id))
