@@ -1,60 +1,109 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TALITHA – Anatomia in 3D | Wishlist</title><meta name="description" content="Prova un assaggio di TALITHA, l'app di anatomia in 3D che stiamo costruendo, ed entra nella wishlist.">
 <meta property="og:title" content="TALITHA – Anatomia in 3D"><meta property="og:description" content="Prova la mini demo ed entra nella wishlist."><meta property="og:image" content="https://matteokevin42-sudo.github.io/talitha/wishlist/img/organi_0.webp">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b1020;color:#f5f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;line-height:1.5}
-main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
-.logo{font-weight:800;letter-spacing:.2em;color:#5ce0d6;font-size:14px}
-h1{font-size:36px;line-height:1.12;margin:12px 0;letter-spacing:-.02em}h1 em{font-style:normal;color:#5ce0d6}
-h2{font-size:22px;margin:36px 0 10px}p{color:#b9c4d9}
-.btn{display:block;width:100%;text-align:center;border:0;border-radius:16px;padding:16px;font:700 17px inherit;font-family:inherit;background:#5ce0d6;color:#07121c;text-decoration:none;margin-top:18px;cursor:pointer}
-.view{position:relative;margin-top:14px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1c2a4d,#0b1020 75%);border:1px solid #222c48;aspect-ratio:9/15;touch-action:pan-y;cursor:grab}
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--c:#5ce0d6;--v:#a878ff;--g:linear-gradient(100deg,#5ce0d6,#6ea8ff 50%,#a878ff)}
+html{scroll-behavior:smooth}
+body{background:#07080f;color:#f5f7fb;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden;position:relative}
+body:before{content:"";position:absolute;inset:0 0 auto;height:1100px;z-index:-1;background:radial-gradient(520px 420px at 0% 45%,#5b2fa855,transparent),radial-gradient(560px 460px at 100% 8%,#12808a55,transparent),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/44px 44px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 48px}
+.glass{background:linear-gradient(150deg,#ffffff14,#ffffff06);border:1px solid #ffffff1f;border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px #0007}
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 18px}
+.logo{font-weight:800;letter-spacing:.2em;font-size:14px}
+nav a{font-weight:700;font-size:14px;color:#fff;text-decoration:none;padding:9px 16px;border-radius:12px;background:linear-gradient(100deg,#2a6f86,#6a45b8)}
+.hero{display:grid;gap:28px;padding:36px 0 20px;align-items:center}
+@media(min-width:880px){.hero{grid-template-columns:1.05fr .95fr}}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:30px;border:1px solid #a878ff66;background:#a878ff1f}
+h1{font-size:clamp(38px,8vw,60px);line-height:1.08;letter-spacing:-.03em;margin:18px 0 14px}
+h1 span,h2 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:28px;letter-spacing:-.02em;margin:56px 0 10px}
+p{color:#b6bfd6}
+.btn{display:inline-block;border:0;border-radius:14px;padding:16px 26px;font-weight:700;font-size:17px;background:var(--g);color:#07101c;text-decoration:none;margin-top:22px;box-shadow:0 10px 34px #6ea8ff55}
+.stage{position:relative;height:540px;max-width:420px;width:100%;margin:0 auto}
+.phone{position:absolute;left:50%;top:10px;width:250px;height:510px;transform:translateX(-50%) perspective(900px) rotateY(-9deg) rotate(4deg);border-radius:40px;border:7px solid #262b45;background:radial-gradient(circle at 50% 35%,#24386b,#0b1020 72%);box-shadow:0 0 0 1px #8fa0ff77,0 30px 70px #000a,0 0 80px #5b6cff44;overflow:hidden}
+.phone img{width:100%;height:100%;object-fit:contain;padding:26px 0 10px}
+.fl{position:absolute;padding:8px;width:118px;animation:fl 6s ease-in-out infinite}
+.fl img{width:100%;display:block;border-radius:12px;background:#0b102099}
+.fl b{display:block;font-size:12px;padding:6px 4px 0}
+.a{left:0;top:56px}.b{right:0;top:150px;animation-delay:-2s}.c{left:4px;bottom:36px;animation-delay:-4s}
+.d{right:0;bottom:66px;width:150px;font-size:12px;font-weight:700;padding:12px;animation-delay:-3s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+.cards{display:grid;gap:14px;margin-top:20px}@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.cards div{padding:20px}.cards h3{font-size:18px;margin-bottom:6px}.cards p{font-size:14px}
+.col{max-width:520px;margin:0 auto}
+.view{position:relative;margin-top:16px;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1c2a4d,#090d1b 75%);border:1px solid #ffffff1f;aspect-ratio:9/15;touch-action:pan-y;cursor:grab}
 .view img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none}
 .tag{position:absolute;left:14px;top:14px;font-size:13px;background:#0b1020cc;padding:6px 12px;border-radius:20px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.tabs button,.op{border:1px solid #2b3450;background:#111831;color:#f5f7fb;border-radius:14px;padding:12px;font:600 15px inherit;font-family:inherit;cursor:pointer}
-.tabs button[aria-pressed=true]{background:#5ce0d6;color:#07121c;border-color:#5ce0d6}
-input[type=range]{width:100%;margin-top:12px;accent-color:#5ce0d6}
-.fine{position:absolute;inset:0;background:#0b1020ee;display:none;flex-direction:column;justify-content:center;padding:28px;text-align:center}
+.tabs button,.op{border:1px solid #2b3450;background:#111526;color:#f5f7fb;border-radius:14px;padding:12px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--g);color:#07121c;border-color:transparent}
+button:disabled{opacity:.4}
+input[type=range]{width:100%;margin-top:12px;accent-color:var(--c)}
+.fine{position:absolute;inset:0;background:#090d1bee;display:none;flex-direction:column;justify-content:center;padding:28px;text-align:center}
+#blocco{display:flex}#blocco .btn{align-self:center}
+#modulo{margin-top:18px;padding:8px 16px 12px;scroll-margin-top:12px}#modulo iframe{width:100%;border:0;min-height:900px}
 .op{display:block;width:100%;margin-top:8px;text-align:left}.ok{border-color:#5be38a;background:#143524}.no{border-color:#ff6b7d;background:#3a1822}
-ul{list-style:none}li{background:#111831;border:1px solid #222c48;border-radius:14px;padding:14px;margin-top:8px}
-footer{font-size:12px;color:#7f8aa5;margin-top:40px}footer a{color:#9fb0d0}details{margin-top:12px}
-</style></head><body><main>
-<div class="logo">TALITHA</div>
-<h1>L’anatomia in <em>3D</em>, fatta insieme a chi la studia</h1>
-<p>Stiamo costruendo l’app. Provane un assaggio, poi entra nella wishlist e dicci cosa aggiungere.</p>
-<a class="btn" href="#lista">Entra nella wishlist</a>
-
-<h2>Mini demo</h2><p>Trascina per ruotare il corpo e cambia livello. Dura 60 secondi.</p>
+footer{font-size:12px;color:#7f8aa5;margin-top:56px}footer a{color:#9fb0d0}details{margin-top:12px}</style></head><body><main>
+<nav class="glass"><div class="logo">TALITHA</div><a href="#lista">Wishlist</a></nav>
+<section class="hero"><div>
+<span class="pill">✦ WISHLIST APERTA</span>
+<h1>Il corpo umano.<br><span>Strato dopo strato.</span></h1>
+<p>TALITHA è l’app di anatomia in 3D che stiamo costruendo insieme a chi studia. Entra nella wishlist, prova la demo e dicci cosa aggiungere.</p>
+<a class="btn" href="#lista">Entra e prova la demo →</a>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="phone"><img src="img/muscoli_2.webp" alt=""></div>
+<div class="fl a glass"><img src="img/c_scheletro.webp" alt=""><b>Scheletro</b></div>
+<div class="fl b glass"><img src="img/c_organi.webp" alt=""><b>Organi</b></div>
+<div class="fl c glass"><img src="img/c_muscoli.webp" alt=""><b>Muscoli</b></div>
+<div class="fl d glass">Quiz<br><span style="font-weight:400;color:#b6bfd6">Cos’è la zampa d’oca?</span></div>
+</div></section>
+<div class="cards">
+<div class="glass"><h3>Atlante 3D</h3><p>Corpo maschile e femminile da ruotare ed esplorare, sistema per sistema.</p></div>
+<div class="glass"><h3>Esercizi e quiz</h3><p>Riconosci le strutture sul modello e mettiti alla prova.</p></div>
+<div class="glass"><h3>Patologie in 3D</h3><p>Schede collegate al corpo, per capire dove succede cosa.</p></div>
+</div>
+<div class="col">
+<h2 id="lista">Entra e <span>prova la demo</span></h2>
+<p>Nome ed email sbloccano 60 secondi di demo, una volta sola.</p>
+<div id="modulo" class="glass"><iframe data-tally-src="https://tally.so/embed/PRl4zx?hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Modulo wishlist TALITHA"></iframe></div>
+<h2 id="demo">Mini <span>demo</span></h2><p>Trascina per ruotare il corpo e cambia livello.</p>
 <div class="view" id="view"><img id="corpo" src="img/organi_0.webp" alt="Corpo umano in 3D"><div class="tag" id="tag">Demo · 60 s</div>
-<div class="fine" id="fine"><h2 style="margin:0">La demo finisce qui</h2><p style="margin-top:8px">Nell’app stiamo lavorando a molto di più. Vuoi esserci?</p><a class="btn" href="#lista">Entra nella wishlist</a></div></div>
-<input type="range" id="giro" min="0" max="35" value="0" aria-label="Ruota il corpo">
-<div class="tabs"><button data-l="organi" aria-pressed="true">Organi</button><button data-l="scheletro" aria-pressed="false">Scheletro</button><button data-l="muscoli" aria-pressed="false">Muscoli</button></div>
-
+<div class="fine" id="blocco"><h2 style="margin:0">Demo bloccata</h2><p style="margin-top:8px">Entra nella wishlist per sbloccarla.</p><a class="btn" href="#lista">Sblocca</a></div>
+<div class="fine" id="fine"><h2 style="margin:0">Demo già usata</h2><p style="margin-top:8px">Grazie! Ti scriveremo quando l’app sarà pronta.</p></div></div>
+<input type="range" id="giro" min="0" max="35" value="0" aria-label="Ruota il corpo" disabled>
+<div class="tabs"><button data-l="organi" aria-pressed="true" disabled>Organi</button><button data-l="scheletro" aria-pressed="false" disabled>Scheletro</button><button data-l="muscoli" aria-pressed="false" disabled>Muscoli</button></div>
 <h2>Una domanda al volo</h2><p>Quale di questi muscoli <b>non</b> fa parte della zampa d’oca?</p>
 <div id="quiz"><button class="op">Sartorio</button><button class="op">Gracile</button><button class="op" data-ok>Bicipite femorale</button><button class="op">Semitendinoso</button></div><p id="esito" role="status" style="margin-top:10px"></p>
-
-<h2 id="lista">Entra nella wishlist</h2>
-<div id="iscrivi"></div>
-<ul><li>Vieni avvisato quando l’app è pronta</li><li>Proponi funzioni e argomenti</li><li>Le idee più richieste guidano cosa costruiamo</li></ul>
-
+</div>
 <footer>
 <p>TALITHA è uno strumento di studio, non dà pareri medici.</p>
-<details><summary>Privacy</summary><p id="privacy">Questa pagina non usa cookie di tracciamento. L’iscrizione avviene su un modulo Tally, con la sua informativa. È ospitata da GitHub Pages, che può registrare dati tecnici come l’indirizzo IP. Contatto: talitha.medapp@gmail.com</p></details>
+<details><summary>Privacy</summary><p id="privacy">Questa pagina non usa cookie di tracciamento. L’iscrizione avviene su un modulo Tally, con la sua informativa. Il tuo browser ricorda soltanto il tempo di demo rimasto. È ospitata da GitHub Pages, che può registrare dati tecnici come l’indirizzo IP. Contatto: talitha.medapp@gmail.com</p></details>
 <p style="margin-top:12px">Modello anatomico: <a href="https://www.z-anatomy.com">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) e BodyParts3D, The Database Center for Life Science (CC BY 4.0). Le immagini della demo sono condivise con la stessa licenza CC BY-SA 4.0.</p>
 </footer></main>
+<script src="https://tally.so/widgets/embed.js"></script>
 <script>
-const MODULO="https://tally.so/r/PRl4zx"; // indirizzo del modulo di iscrizione
-const $=id=>document.getElementById(id),img=$('corpo'),giro=$('giro');let livello='organi',resto=60,via=false,finita=false;
-document.getElementById('iscrivi').innerHTML=MODULO?`<p>Lascia la tua email: bastano pochi secondi.</p><a class="btn" href="${MODULO}" target="_blank" rel="noopener">Iscriviti</a>`:`<p>Per ora ci si iscrive da Instagram: scrivi <b>WISHLIST</b> sotto un nostro post, con la tua idea per l’app.</p><a class="btn" href="https://www.instagram.com/talitha.education/" target="_blank" rel="noopener">Apri Instagram</a>`;
-for(const l of ['organi','scheletro','muscoli'])for(let i=0;i<36;i++)new Image().src=`img/${l}_${i}.webp`;
+const $=id=>document.getElementById(id),img=$('corpo'),giro=$('giro'),tasti=document.querySelectorAll('.tabs button');
+let livello='organi',resto=null,via=false,finita=false,timer;
+if(window.Tally)Tally.loadEmbeds();else document.querySelectorAll('iframe[data-tally-src]').forEach(f=>f.src=f.dataset.tallySrc);
+const K='talitha_demo';
+const leggi=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
+const scrivi=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+const comandi=on=>{giro.disabled=!on;tasti.forEach(b=>b.disabled=!on)};
+function chiudi(){clearInterval(timer);finita=true;comandi(false);$('blocco').style.display='none';$('fine').style.display='flex';$('modulo').style.display='none';$('tag').textContent='Demo · 0 s'}
+function sblocca(sec){resto=sec;$('blocco').style.display='none';$('tag').textContent='Demo · '+sec+' s';comandi(true);$('modulo').style.display='none';
+for(const l of ['organi','scheletro','muscoli'])for(let i=0;i<36;i++)new Image().src=`img/${l}_${i}.webp`}
+const salvato=leggi();if(salvato!==null){+salvato>0?sblocca(+salvato):chiudi()}
+window.addEventListener('message',e=>{if(e.origin!=='https://tally.so'||typeof e.data!=='string'||!e.data.includes('Tally.FormSubmitted'))return;
+let d;try{d=JSON.parse(e.data)}catch(x){return}if(d.payload?.formId!=='PRl4zx'||resto!==null||leggi()!==null)return;
+scrivi(60);sblocca(60);$('demo').scrollIntoView()});
 const mostra=()=>img.src=`img/${livello}_${giro.value}.webp`;
-function parte(){if(via)return;via=true;const t=setInterval(()=>{resto--;$('tag').textContent='Demo · '+resto+' s';if(resto<=0){clearInterval(t);finita=true;$('fine').style.display='flex';giro.disabled=true;document.querySelectorAll('.tabs button').forEach(b=>b.disabled=true)}},1000)}
+function parte(){if(via||finita||resto===null)return;via=true;timer=setInterval(()=>{if(document.hidden)return;resto--;scrivi(resto);$('tag').textContent='Demo · '+resto+' s';if(resto<=0)chiudi()},1000)}
 giro.oninput=()=>{parte();mostra()};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{parte();livello=b.dataset.l;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));mostra()});
+tasti.forEach(b=>b.onclick=()=>{parte();livello=b.dataset.l;tasti.forEach(x=>x.setAttribute('aria-pressed',x===b));mostra()});
 let x0=null,v0=0;const v=$('view');
-v.onpointerdown=e=>{if(finita)return;x0=e.clientX;v0=+giro.value;parte();v.setPointerCapture(e.pointerId)};
+v.onpointerdown=e=>{if(finita||resto===null)return;x0=e.clientX;v0=+giro.value;parte();v.setPointerCapture(e.pointerId)};
 v.onpointermove=e=>{if(x0===null||finita)return;giro.value=((v0+Math.round((x0-e.clientX)/9))%36+36)%36;mostra()};
 v.onpointerup=v.onpointercancel=()=>x0=null;
 document.querySelectorAll('#quiz .op').forEach(b=>b.onclick=()=>{const ok=b.hasAttribute('data-ok');b.classList.add(ok?'ok':'no');$('esito').textContent=ok?'Esatto. La zampa d’oca è formata da sartorio, gracile e semitendinoso.':'Questo ne fa parte. Riprova.'});
