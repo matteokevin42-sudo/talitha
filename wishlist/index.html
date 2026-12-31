@@ -41,11 +41,11 @@ footer{font-size:12px;color:#7f8aa5;margin-top:40px}footer a{color:#9fb0d0}detai
 
 <footer>
 <p>TALITHA è uno strumento di studio, non dà pareri medici.</p>
-<details><summary>Privacy</summary><p id="privacy">Questa pagina non usa cookie di tracciamento e non raccoglie dati personali. È ospitata da GitHub Pages, che può registrare dati tecnici come l’indirizzo IP. Contatto: talitha.medapp@gmail.com</p></details>
+<details><summary>Privacy</summary><p id="privacy">Questa pagina non usa cookie di tracciamento. L’iscrizione avviene su un modulo Tally, con la sua informativa. È ospitata da GitHub Pages, che può registrare dati tecnici come l’indirizzo IP. Contatto: talitha.medapp@gmail.com</p></details>
 <p style="margin-top:12px">Modello anatomico: <a href="https://www.z-anatomy.com">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) e BodyParts3D, The Database Center for Life Science (CC BY 4.0). Le immagini della demo sono condivise con la stessa licenza CC BY-SA 4.0.</p>
 </footer></main>
 <script>
-const MODULO=""; // indirizzo del modulo di iscrizione
+const MODULO="https://tally.so/r/PRl4zx"; // indirizzo del modulo di iscrizione
 const $=id=>document.getElementById(id),img=$('corpo'),giro=$('giro');let livello='organi',resto=60,via=false,finita=false;
 document.getElementById('iscrivi').innerHTML=MODULO?`<p>Lascia la tua email: bastano pochi secondi.</p><a class="btn" href="${MODULO}" target="_blank" rel="noopener">Iscriviti</a>`:`<p>Per ora ci si iscrive da Instagram: scrivi <b>WISHLIST</b> sotto un nostro post, con la tua idea per l’app.</p><a class="btn" href="https://www.instagram.com/talitha.education/" target="_blank" rel="noopener">Apri Instagram</a>`;
 for(const l of ['organi','scheletro','muscoli'])for(let i=0;i<36;i++)new Image().src=`img/${l}_${i}.webp`;
